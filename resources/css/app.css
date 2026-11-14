@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+/* :root {
+    font-family: "Inter", sans-serif;
+} */
+
+[x-cloak] {
+    display: none !important;
+}
+
+td {
+    padding-block: 4px;
+}
+
+/* tr:hover td {
+    background-color: var(--color-bg-alt);
+} */
+
+@theme {
+    /* Fonts style */
+    /* --font-sans: "Inter", sans-serif; */
+    --font-sans: "Outfit";
+
+
+    /* Brand / Primary */
+    --color-primary: theme(colors.green.600);
+    --color-primary-hover: theme(colors.green.700);
+
+    /* Secondary / Accent */
+    --color-secondary: theme(colors.green.600);
+    --color-secondary-hover: theme(colors.green.700);
+
+    /* Neutral / Backgrounds */
+    --color-bg: theme(colors.white);
+    --color-bg-alt: theme(colors.gray.100);
+
+    /* Text */
+    --color-text-main: theme(colors.gray.900);
+    --color-text-muted: theme(colors.gray.500);
+
+    /* Status / Feedback */
+    --color-success: theme(colors.green.500);
+    --color-warning: theme(colors.yellow.500);
+    --color-error: theme(colors.red.500);
+    --color-info: theme(colors.blue.500);
+
+    /* Borders */
+    --color-border: theme(colors.gray.200);
+}
