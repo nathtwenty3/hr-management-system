@@ -4,7 +4,7 @@
 <div>
     <label
         for="department_name"
-        class="mb-2 block text-sm font-medium text-gray-700"
+        class="mb-2 block text-sm font-medium text-text-main"
     >
         Department Name
     </label>
@@ -27,7 +27,7 @@
 <div>
     <label
         for="description"
-        class="mb-2 block text-sm font-medium text-gray-700"
+        class="mb-2 block text-sm font-medium text-text-main"
     >
         Description
     </label>
@@ -54,10 +54,10 @@
 <div>
     <div class="flex items-center gap-3">
         <x-toggle
-            id="status"
-            name="status"
+            id="is_active"
+            name="is_active"
             value="1"
-            :checked="old('status', $department?->status ?? true)"
+            :checked="old('is_active', $department?->is_active ?? true)"
         >
             Active
         </x-toggle>

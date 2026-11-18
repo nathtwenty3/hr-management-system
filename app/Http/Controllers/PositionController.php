@@ -10,9 +10,32 @@ class PositionController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $perPage = in_array($request->query('per_page'), [5, 10, 15, 25, 50])
+            ? (int) $request->query('per_page')
+            : 10;
+
+        // Sort
+        $sortableColumns = ['position_name', 'id', 'is_active'];
+
+        $sort = in_array($request->query('sort'), $sortableColumns) ? $request->query('sort') : 'position_name';
+        $direction = strtolower($request->query('direction')) === 'desc' ? 'desc' : 'asc';
+
+        // Search
+        $positions = Position::query()
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where('position_name', 'like', '%'.$request->search.'%');
+            })
+
+            ->orderBy($sort, $direction)
+            ->paginate($perPage)
+            ->onEachSide(1)
+            ->withQueryString();
+
+        \Session::put('positions_url', $request->fullUrl());
+
+        return view('positions.index', compact('positions'));
     }
 
     /**
@@ -20,7 +43,7 @@ class PositionController extends Controller
      */
     public function create()
     {
-        //
+        return view('positions.create');
     }
 
     /**
@@ -28,7 +51,22 @@ class PositionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'position_name' => ['required', 'string', 'max:255', 'unique:positions,position_name'],
+            'description' => ['nullable', 'string'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $validated['is_active'] = $request->boolean('is_active');
+
+        Position::create($validated);
+
+        $redirect = session('positions_url')
+            ? redirect(session('positions_url'))
+            : redirect()->route('positions.index');
+
+        return $redirect
+            ->with('success', 'Position created successfully.');
     }
 
     /**
@@ -36,7 +74,6 @@ class PositionController extends Controller
      */
     public function show(Position $position)
     {
-        //
     }
 
     /**
@@ -44,7 +81,7 @@ class PositionController extends Controller
      */
     public function edit(Position $position)
     {
-        //
+        return view('positions.edit', compact('position'));
     }
 
     /**
@@ -52,7 +89,31 @@ class PositionController extends Controller
      */
     public function update(Request $request, Position $position)
     {
-        //
+        $validated = $request->validate([
+            'position_name' => [
+                'required',
+                'string',
+                'max:255',
+                'unique:positions,position_name,'.$position->id,
+            ],
+
+            'description' => ['nullable', 'string', 'max:1000'],
+            'is_active' => ['nullable', 'boolean'],
+        ]);
+
+        $validated['is_active'] = $request->boolean('is_active');
+
+        $position->update($validated);
+
+        // go to current url
+        if (session('positions_url')) {
+            return redirect(session('positions_url'))
+                ->with('success', 'Position updated successfully.');
+        }
+
+        return redirect()
+            ->route('positions.index')
+            ->with('success', 'Position updated successfully.');
     }
 
     /**
@@ -60,6 +121,15 @@ class PositionController extends Controller
      */
     public function destroy(Position $position)
     {
-        //
+        $position->delete();
+
+        if (session('positions_url')) {
+            return redirect(session('positions_url'))
+                ->with('success', 'Position deleted successfully.');
+        }
+
+        return redirect()
+            ->route('positions.index')
+            ->with('success', 'Position deleted successfully.');
     }
 }

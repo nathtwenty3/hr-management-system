@@ -32,7 +32,7 @@
 @endphp
 
 @if (count($segments) > 0)
-    <nav class="flex text-xs font-medium text-gray-500" aria-label="Breadcrumb">
+    <nav class="flex text-sm font-medium text-gray-500" aria-label="Breadcrumb">
         <ol class="inline-flex items-center space-x-1 md:space-x-2">
             <!-- Home Link -->
             <li class="inline-flex items-center">

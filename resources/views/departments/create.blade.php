@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="mx-auto max-w-7xl py-6">
-        <div class="rounded-md border border-gray-200 bg-white p-6 shadow-sm">
+        <div class="rounded border border-border bg-white p-6 shadow-sm">
             <div class="mb-6">
                 <h2 class="text-lg font-semibold text-gray-800">
                     Add Department
@@ -19,11 +19,11 @@
                 @csrf
                 @include ("departments._form")
                 <div
-                    class="flex items-center justify-end gap-3 border-t border-gray-200 pt-6"
+                    class="flex items-center justify-end gap-3 border-t border-border pt-6"
                 >
                     <a
                         href="{{ route('departments.index')}}"
-                        class="flex h-8 items-center rounded-md border border-gray-300 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                        class="flex h-8 items-center rounded border border-border px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"
                     >
                         Cancel
                     </a>

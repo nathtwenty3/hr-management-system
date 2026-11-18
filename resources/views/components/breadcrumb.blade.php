@@ -8,9 +8,6 @@
                             class="mx-1 h-3.5 w-3.5 shrink-0 text-gray-400"
                         />
                     @endif
-                    {{-- <x-lucide-chevron-right
-                        class="text-text-muted mx-1 h-3.5 w-3.5 shrink-0"
-                    /> --}}
                     @if ($loop->last || !$url)
                         <span
                             class="text-text-main select-none"
@@ -19,12 +16,11 @@
                             {{ $label }}
                         </span>
                     @else
-                        <a
-                            href="{{ $url }}"
-                            class="hover:text-text-main transition-colors"
+                        <span
+                            class="text-text-main select-none"
                         >
                             {{ $label }}
-                        </a>
+                        </span>
                     @endif
                 </li>
             @endforeach

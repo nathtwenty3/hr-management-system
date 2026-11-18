@@ -10,10 +10,10 @@ class Department extends Model
         'department_name',
         'description',
         'created_at',
-        'status',
+        'is_active',
     ];
 
     protected $casts = [
-        'status' => 'boolean',
+        'is_active' => 'boolean',
     ];
 }

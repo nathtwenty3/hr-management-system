@@ -5,7 +5,7 @@
     {{
         $attributes->merge([
             "class" =>
-                "rounded border-gray-300 px-4 py-1.5 text-sm ring-1 ring-gray-400 outline-none focus:ring-green-500",
+                "rounded border-gray-300 px-4 py-1.5 text-sm ring-1 ring-gray-400 outline-none focus:ring-primary",
         ])
     }}
 />

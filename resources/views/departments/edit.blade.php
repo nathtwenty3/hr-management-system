@@ -18,8 +18,9 @@
             >
                 @csrf
                 @method ("PUT")
+                @include ("departments._form")
 
-                <div>
+                {{-- <div>
                     <label
                         for="department_name"
                         class="mb-2 block text-sm font-medium text-gray-700"
@@ -67,20 +68,20 @@
                 <div class="flex items-center gap-3">
                     <x-toggle
                         id="status"
-                        name="status"
+                        name="is_active"
                         value="1"
-                        :checked="old('status', $department->status)"
+                        :checked="old('is_active', $department->is_active)"
                     >
                         Active
                     </x-toggle>
-                </div>
+                </div> --}}
 
                 <div
                     class="flex items-center justify-end gap-3 border-t border-gray-200 pt-6"
                 >
                     <a
                         href="{{ route('departments.index') }}"
-                        class="flex h-8 items-center rounded-md border border-gray-300 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                        class="flex h-8 items-center rounded border border-gray-300 px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"
                     >
                         Cancel
                     </a>
@@ -88,15 +89,9 @@
                     <x-primary-button
                         type="submit"
                         x-bind:disabled="loading"
-                        class="inline-flex items-center gap-2"
+                        class="border-border inline-flex items-center gap-2"
                     >
-                        <x-lucide-save class="h-4 w-4" x-show="!loading" />
-                        <x-spinner
-                            size="sm"
-                            color="white"
-                            x-show="loading"
-                            style="display: none"
-                        />
+                        <x-spinner size="sm" x-show="loading" />
                         <span
                             x-text="loading ? 'Updating...' : 'Update'"
                         ></span>

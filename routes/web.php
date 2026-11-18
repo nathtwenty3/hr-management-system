@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\PositionController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,9 +39,7 @@ Route::middleware(['auth', 'verified', 'prevent-back'])->group(function () {
     Route::resource('departments', DepartmentController::class);
 
     // Positions
-    Route::get('/positions', function () {
-        return view('positions.index');
-    })->name('positions.index');
+    Route::resource('positions', PositionController::class);
 
     // Employees
     Route::get('/employees', function () {

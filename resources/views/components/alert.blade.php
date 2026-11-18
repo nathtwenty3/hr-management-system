@@ -109,16 +109,16 @@
     // $alert = $alertType ? $types[$alertType] : null;
 
 
-    // $alertType = collect(array_keys($types))
-    //     ->first(fn ($type) => session()->has($type));
+    $alertType = collect(array_keys($types))
+        ->first(fn ($type) => session()->has($type));
 
-    // $message = $alertType
-    //     ? session($alertType)
-    //     : null;
+    $message = $alertType
+        ? session($alertType)
+        : null;
 
-    // $alert = $alertType
-    //     ? $types[$alertType]
-    //     : null;
+    $alert = $alertType
+        ? $types[$alertType]
+        : null;
 @endphp
 
 @if ($message)

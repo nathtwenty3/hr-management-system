@@ -24,44 +24,13 @@
                     />
                 </template>
             </button>
+
+            <x-breadcrumb />
         </div>
 
         {{-- Right --}}
-        {{-- <div class="flex items-center gap-4">
-            <div class="flex items-center gap-3 border-l border-gray-200 pl-4">
-                <div
-                    class="flex h-8 w-8 items-center justify-center rounded-full bg-green-100"
-                >
-                    <span class="text-sm font-semibold text-green-700">
-                        {{
-                            strtoupper(
-                                substr(auth()->user()->name, 0, 1),
-                            )
-                        }}
-                    </span>
-                </div>
-
-                <div class="hidden sm:block">
-                    <p class="text-sm font-semibold text-gray-800">
-                        {{
-                            ucfirst(
-                                strtolower(auth()->user()->name),
-                            )
-                        }}
-                    </p>
-
-                    <p class="text-xs text-gray-400">
-                        {{
-                            Auth::user()
-                                ->email
-                        }}
-                    </p>
-                </div>
-            </div>
-        </div> --}}
-
         <div class="flex items-center gap-4">
-            <div
+            {{-- <div
                 class="flex items-center gap-4"
                 x-data="{ isFullscreen: false }"
                 x-on:fullscreenchange.window="
@@ -86,8 +55,9 @@
                     />
                     <x-lucide-expand x-show="!isFullscreen" class="h-4 w-4" />
                 </button>
-            </div>
+            </div> --}}
 
+            {{-- User --}}
             <x-dropdown align="right" width="48">
                 <x-slot name="trigger">
                     <div
@@ -115,7 +85,7 @@
                                 }}
                             </p>
 
-                            <p class="text-xs text-gray-400">
+                            <p class="text-text-muted text-sm">
                                 {{
                                     Auth::user()
                                         ->email
@@ -128,11 +98,9 @@
                     <x-dropdown-link :href="route('profile.edit')">
                         Profile
                     </x-dropdown-link>
-                    <x-dropdown-link> Billing </x-dropdown-link>
+                    <x-dropdown-link> Testing </x-dropdown-link>
                 </x-slot>
             </x-dropdown>
-
-            {{-- User --}}
         </div>
 
         <!-- Example using Laravel Breeze Blade Dropdown Component -->

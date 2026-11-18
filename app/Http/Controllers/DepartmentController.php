@@ -33,7 +33,7 @@ class DepartmentController extends Controller
             : 10;
 
         // Sort
-        $sortableColumns = ['department_name', 'id', 'status'];
+        $sortableColumns = ['department_name', 'id', 'is_active'];
 
         $sort = in_array($request->query('sort'), $sortableColumns) ? $request->query('sort') : 'department_name';
         $direction = strtolower($request->query('direction')) === 'desc' ? 'desc' : 'asc';
@@ -70,10 +70,10 @@ class DepartmentController extends Controller
         $validated = $request->validate([
             'department_name' => ['required', 'string', 'max:255', 'unique:departments,department_name'],
             'description' => ['nullable', 'string'],
-            'status' => ['nullable', 'boolean'],
+            'is_active' => ['nullable', 'boolean'],
         ]);
 
-        $validated['status'] = $request->boolean('status');
+        $validated['is_active'] = $request->boolean('is_active');
 
         Department::create($validated);
 
@@ -115,10 +115,10 @@ class DepartmentController extends Controller
             ],
 
             'description' => ['nullable', 'string', 'max:1000'],
-            'status' => ['nullable', 'boolean'],
+            'is_active' => ['nullable', 'boolean'],
         ]);
 
-        $validated['status'] = $request->boolean('status');
+        $validated['is_active'] = $request->boolean('is_active');
 
         $department->update($validated);
 

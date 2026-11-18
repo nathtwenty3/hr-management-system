@@ -41,7 +41,7 @@
         >
             @include ("layouts.navbar")
             <main class="p-4 sm:p-6 lg:p-4">
-                <x-breadcrumb />
+                {{-- <x-breadcrumb /> --}}
                 {{ $slot }}
             </main>
         </div>

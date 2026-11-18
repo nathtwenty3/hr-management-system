@@ -12,7 +12,9 @@
 td {
     padding-block: 4px;
 }
-
+th{
+    font-weight: 500;
+}
 /* tr:hover td {
     background-color: var(--color-bg-alt);
 } */
@@ -24,8 +26,8 @@ td {
 
 
     /* Brand / Primary */
-    --color-primary: theme(colors.green.600);
-    --color-primary-hover: theme(colors.green.700);
+    --color-primary: theme(colors.sky.600);
+    --color-primary-hover: theme(colors.sky.700);
 
     /* Secondary / Accent */
     --color-secondary: theme(colors.green.600);
