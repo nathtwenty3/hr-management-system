@@ -32,7 +32,6 @@
     >
         <x-alert />
 
-
         @include ("layouts.sidebar")
 
         <div

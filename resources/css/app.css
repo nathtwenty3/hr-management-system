@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
 @import "tailwindcss";
 
 /* :root {
@@ -10,10 +10,11 @@
 }
 
 td {
-    padding-block: 4px;
+    height: 2.5rem;
 }
-th{
+th {
     font-weight: 500;
+    height: 2.5rem;
 }
 /* tr:hover td {
     background-color: var(--color-bg-alt);
@@ -23,7 +24,6 @@ th{
     /* Fonts style */
     /* --font-sans: "Inter", sans-serif; */
     --font-sans: "Outfit";
-
 
     /* Brand / Primary */
     --color-primary: theme(colors.sky.600);

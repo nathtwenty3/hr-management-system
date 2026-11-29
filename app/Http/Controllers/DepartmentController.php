@@ -4,12 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Models\Department;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class DepartmentController extends Controller
+class DepartmentController extends Controller implements HasMiddleware
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:view.departments', only: ['index']),
+            new Middleware('permission:create.departments', only: ['create', 'store']),
+            new Middleware('permission:edit.departments', only: ['edit', 'update']),
+            new Middleware('permission:delete.departments', only: ['destroy']),
+        ];
+    }
+
     public function index(Request $request)
     {
         // return response()->json([

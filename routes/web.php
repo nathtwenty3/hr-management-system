@@ -1,22 +1,16 @@
 <?php
 
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
-
-Route::get('/', function () {
-    return redirect()->route('login');
-});
 
 // Route::get('/test-success', function () {
 //     return redirect()->back()->with('success', 'Success! Your action was completed successfully.');
 // });
-
-// User Dashboard
-// Route::get('/dashboard', function () {
-//     return view('dashboard');
-// })->middleware(['auth', 'verified'])->name('dashboard');
 
 // Profile Routes
 Route::middleware('auth')->group(function () {
@@ -31,30 +25,53 @@ Route::middleware('auth')->group(function () {
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth', 'verified', 'prevent-back'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+Route::get('/', function () {
+    return redirect()->route('login');
+});
 
-    Route::resource('departments', DepartmentController::class);
+// Route::middleware(['auth', 'verified', 'prevent-back'])->group(function () {
+//     Route::get('/dashboard', function () {
+//         return auth()->user()->hasAnyRole(['admin', 'superadmin'])
+//             ? redirect()->route('admin.dashboards')
+//             : redirect()->route('employees.index');
+//     })->name('dashboard');
+
+//     // Employees
+//     Route::get('/employees', function () {
+//         return view('employees.index');
+//     })->name('employees.index');
+
+//     // Reports
+//     Route::get('/reports', function () {
+//         return view('reports.index');
+//     })->name('reports.index');
+
+// });
+
+Route::middleware(['auth', 'verified', 'prevent-back'])->group(function () {
+    Route::get('dashboard', function () {
+        return view('dashboard');
+    })
+    ->name('dashboards');
 
     // Positions
     Route::resource('positions', PositionController::class);
+    Route::resource('departments', DepartmentController::class);
+    Route::resource('users', UserController::class);
+    Route::resource('roles', RoleController::class);
+    Route::resource('permissions', PermissionController::class);
 
-    // Employees
+    Route::get('/settings', function () {
+        return view('settings.index');
+    })->name('settings.index');
+
     Route::get('/employees', function () {
         return view('employees.index');
     })->name('employees.index');
 
-    // Users
-    Route::get('/users', function () {
-        return view('users.index');
-    })->name('users.index');
-
-    // Settings
-    Route::get('/settings', function () {
-        return view('settings.index');
-    })->name('settings');
+    Route::get('/reports', function () {
+        return view('reports.index');
+    })->name('reports.index');
 });
 
 require __DIR__.'/auth.php';

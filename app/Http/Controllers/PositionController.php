@@ -4,9 +4,22 @@ namespace App\Http\Controllers;
 
 use App\Models\Position;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Facades\Session;
 
-class PositionController extends Controller
+class PositionController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:view.positions', only: ['index']),
+            new Middleware('permission:create.positions', only: ['create', 'store']),
+            new Middleware('permission:edit.positions', only: ['edit', 'update']),
+            new Middleware('permission:delete.positions', only: ['destroy']),
+        ];
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -33,7 +46,7 @@ class PositionController extends Controller
             ->onEachSide(1)
             ->withQueryString();
 
-        \Session::put('positions_url', $request->fullUrl());
+        Session::put('positions_url', $request->fullUrl());
 
         return view('positions.index', compact('positions'));
     }

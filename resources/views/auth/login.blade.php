@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="w-full max-w-md">
         <div
-            class="border-border bg-bg flex flex-col justify-center rounded-md border p-8"
+            class="border-border bg-bg flex flex-col justify-center rounded-md border p-8 drop-shadow-lg"
             x-data="{ loading: false }"
         >
             <div class="mb-8">
@@ -134,6 +134,9 @@
                     <span> Login </span>
                 </x-primary-button> --}}
             </form>
+            <footer class="mt-6 text-center text-sm text-gray-500">
+                <p class="font bottom-3 mt-5 text-center text-xs text-gray-400">© {{ date("Y") }} HR Management System. All rights reserved.</p>
+            </footer>
         </div>
         {{-- <p class="font mt-6 text-center text-xs text-gray-400">© {{ date("Y") }} HR Management System</p> --}}
     </div>

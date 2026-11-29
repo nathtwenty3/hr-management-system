@@ -37,7 +37,7 @@
             <!-- Home Link -->
             <li class="inline-flex items-center">
                 <a
-                    href="{{ route('dashboard') }}"
+                    href="{{ route('admin.dashboards') }}"
                     class="inline-flex items-center hover:text-gray-700"
                 >
                     Dashboard

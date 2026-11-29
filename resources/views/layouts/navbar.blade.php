@@ -1,11 +1,11 @@
-<header class="sticky top-0 z-30 h-12 border-b border-gray-200 bg-white">
+<header class="border-border bg-bg sticky top-0 z-30 h-12 border-b">
     <div
         class="flex h-full items-center justify-between px-4 sm:px-6 lg:pr-8 lg:pl-3"
     >
         {{-- Left --}}
         <div class="flex items-center gap-3">
             <button
-                class="hidden rounded-lg p-2 text-gray-500 hover:bg-gray-100 lg:block"
+                class="hover:bg-bg-alt hidden rounded-lg p-2 text-gray-500 lg:block"
                 :class="sidebarOpen ? 'ml-auto' : 'mx-auto'"
                 type="button"
                 x-on:click="toggleSidebar()"
@@ -57,11 +57,11 @@
                 </button>
             </div> --}}
 
-            {{-- User --}}
-            <x-dropdown align="right" width="48">
+            {{-- User avatar --}}
+            <x-dropdown align="right" width="auto">
                 <x-slot name="trigger">
                     <div
-                        class="flex items-center gap-3 border-l border-gray-200 pl-4"
+                        class="border-border flex cursor-pointer items-center gap-3 border-l pl-4"
                     >
                         <div
                             class="flex h-8 w-8 items-center justify-center rounded-full bg-green-100"
@@ -69,10 +69,9 @@
                             <span class="text-sm font-semibold text-green-700">
                                 {{
                                     strtoupper(
-                                        substr(auth()->user()->name, 0, 1),
+                                        substr(auth()->user()?->name ?? '', 0, 1),
                                     )
                                 }}
-                                {{-- {{ Auth::user()->name }} --}}
                             </span>
                         </div>
 
@@ -80,22 +79,54 @@
                             <p class="text-sm font-semibold text-gray-800">
                                 {{
                                     ucfirst(
-                                        strtolower(auth()->user()->name),
+                                        strtolower(auth()->user()?->name ?? ''),
                                     )
-                                }}
-                            </p>
-
-                            <p class="text-text-muted text-sm">
-                                {{
+                                }} ({{
                                     Auth::user()
-                                        ->email
-                                }}
+                                        ->roles->pluck("name")
+                                        ->implode(", ")
+                                }})
                             </p>
                         </div>
+                        <x-lucide-chevron-down class="h-4 w-4 text-gray-400" />
                     </div>
                 </x-slot>
+
+                {{-- dropdown content --}}
                 <x-slot name="content">
-                    <x-dropdown-link :href="route('profile.edit')">
+                    <x-dropdown-link>
+                        <div
+                            class="flex items-center gap-3"
+                        >
+                            <div
+                                class="flex h-8 w-8 items-center justify-center rounded-full bg-green-100"
+                            >
+                                <span
+                                    class="text-sm font-semibold text-green-700"
+                                >
+                                    {{
+                                        strtoupper(
+                                            substr(auth()->user()->name, 0, 1),
+                                        )
+                                    }}
+                                </span>
+                            </div>
+
+                            <div class="hidden sm:block">
+                                <p class="text-text-muted text-sm">
+                                    {{
+                                        Auth::user()
+                                            ->email
+                                    }}
+                                </p>
+                            </div>
+                        </div>
+                    </x-dropdown-link>
+                    <x-dropdown-link
+                        :href="route('profile.edit')"
+                        class="flex items-center gap-2"
+                    >
+                        <x-lucide-user class="h-4 w-4" />
                         Profile
                     </x-dropdown-link>
                     <x-dropdown-link> Testing </x-dropdown-link>

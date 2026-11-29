@@ -29,14 +29,23 @@
         class="flex-1 scrollbar-thin space-y-1 px-3 py-5"
         {{-- :class="sidebarOpen ? 'overflow-y-auto ' : 'overflow-hidden'" --}}
     >
-        <x-nav-item
-            route="dashboard"
-            activeRoute="dashboard"
-            icon="layout-dashboard"
-            label="Dashboard"
-        />
+        @can("view.dashboard")
+            <x-nav-item
+                route="dashboards"
+                activeRoute="dashboards"
+                icon="layout-dashboard"
+                label="Dashboard"
+            />
+        @endcan
 
-        <x-nav-item route="employees.index" icon="users" label="Employees" />
+        @can ("view.employees")
+            <x-nav-item
+                route="employees.index"
+                activeRoute="employees.*"
+                icon="users"
+                label="Employees"
+            />
+        @endcan
 
         {{-- <span
             x-show="sidebarOpen"
@@ -46,13 +55,16 @@
             >Management</span
         > --}}
 
-        <x-nav-item
-            route="departments.index"
-            activeRoute="departments.*"
-            icon="building-2"
-            label="Departments"
-        />
+        @can ("view.departments")
+            <x-nav-item
+                route="departments.index"
+                activeRoute="departments.*"
+                icon="building-2"
+                label="Departments"
+            />
+        @endcan
 
+        {{-- 
         <x-nav-item-dropdown
             route="leave-requests.index"
             activeRoute="leave-requests.*"
@@ -71,59 +83,54 @@
                 icon="dot"
                 label="Subitem 2"
             />
-        </x-nav-item-dropdown>
+        </x-nav-item-dropdown> --}}
+
+        @can ("view.positions")
+            <x-nav-item
+                route="positions.index"
+                activeRoute="positions.*"
+                icon="briefcase-business"
+                label="Positions"
+            />
+        @endcan
+
+        @can ("view.users")
+            <x-nav-item
+                route="users.index"
+                activeRoute="users.*"
+                icon="users"
+                label="Users"
+            />
+        @endcan
+
+        @can ("view.roles")
+            <x-nav-item
+                route="roles.index"
+                activeRoute="roles.*"
+                icon="user-shield"
+                label="Roles"
+            />
+        @endcan
+        @can ("view.permissions")
+            <x-nav-item
+                route="permissions.index"
+                activeRoute="permissions.*"
+                icon="key-round"
+                label="Permissions"
+            />
+        @endcan
 
         <x-nav-item
-            route="positions.index"
-            activeRoute="positions.*"
-            icon="briefcase-business"
-            label="Positions"
-        />
-
-        {{-- <x-nav-item
-            route="leave-requests.index"
-            activeRoute="leave-requests.*"
-            icon="calendar-off"
-            label="Leave Requests"
-        /> --}}
-
-        {{-- <x-nav-item
             route="reports.index"
-            activeRoute="reports.*"
             icon="file-chart-column"
             label="Reports"
-        /> --}}
+        />
 
-        <x-nav-item route="settings" icon="settings" label="Settings" />
     </nav>
 
     {{-- Logout --}}
     <div class="border-border border-t p-3">
         <div class="group relative inline-block w-full">
-            {{-- <form method="POST" action="{{ route('logout') }}">
-                @csrf
-                <x-tooltip
-                    class="w-full"
-                    content="Logout"
-                    showWhen="!sidebarOpen"
-                    position="right"
-                >
-                    <button
-                        type="submit"
-                        class="flex h-9 w-full items-center gap-3 rounded-sm px-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
-                    >
-                        <div class="shrink-0">
-                            <x-lucide-log-out class="h-4 w-4" />
-                        </div>
-                        <span
-                            x-show="sidebarOpen"
-                            x-transition.opacity.duration.200
-                            class="whitespace-nowrap"
-                            >Logout</span
-                        >
-                    </button>
-                </x-tooltip>
-            </form> --}}
             <x-tooltip
                 class="w-full"
                 content="Logout"

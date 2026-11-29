@@ -4,15 +4,23 @@ namespace App\Http\Controllers;
 
 use App\Models\Employee;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class EmployeeController extends Controller
+class EmployeeController extends Controller implements HasMiddleware
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:view.employees', only: ['index']),
+            new Middleware('permission:create.employees', only: ['create', 'store']),
+            new Middleware('permission:edit.employees', only: ['edit', 'update']),
+            new Middleware('permission:delete.employees', only: ['destroy']),
+        ];
+    }
+
     public function index()
     {
-        //
     }
 
     /**
@@ -20,7 +28,6 @@ class EmployeeController extends Controller
      */
     public function create()
     {
-        //
     }
 
     /**
@@ -28,7 +35,6 @@ class EmployeeController extends Controller
      */
     public function store(Request $request)
     {
-        //
     }
 
     /**
@@ -36,7 +42,6 @@ class EmployeeController extends Controller
      */
     public function show(Employee $employee)
     {
-        //
     }
 
     /**
@@ -44,7 +49,6 @@ class EmployeeController extends Controller
      */
     public function edit(Employee $employee)
     {
-        //
     }
 
     /**
@@ -52,7 +56,6 @@ class EmployeeController extends Controller
      */
     public function update(Request $request, Employee $employee)
     {
-        //
     }
 
     /**
@@ -60,6 +63,5 @@ class EmployeeController extends Controller
      */
     public function destroy(Employee $employee)
     {
-        //
     }
 }

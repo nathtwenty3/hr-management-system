@@ -13,15 +13,15 @@
     </body> --}}
 
     <body
-        class="flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat py-6 font-sans antialiased sm:py-12"
-        style="background-image: url('{{ asset('background.jpg') }}');"
+        class="flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat py-6 font-sans antialiased sm:py-12 bg-sky-200"
+        {{-- style="background-image: url('{{ asset('background.jpg') }}');" --}}
     >
         {{-- <div class="fixed inset-0 -z-10 bg-sky-950/10 backdrop-blur-xs"></div> --}}
 
         {{ $slot }}
     </body>
     <footer class="fixed bottom-4 left-0 w-full py-2 text-center">
-        <p class="font text-center text-xs text-gray-400">© {{ date("Y") }} HR Management System</p>
-        {{-- <p class="text-sm">&copy; {{ date("Y") }} HR Management System. All rights reserved.</p> --}}
+        {{-- <p class="font text-center text-xs text-gray-400">© {{ date("Y") }} HR Management System. All rights reserved.</p> --}}
+        {{-- <p class="text-sm">&copy; {{ date("Y") }} HR Management System.  All rights reserved.</p> --}}
     </footer>
 </html>
