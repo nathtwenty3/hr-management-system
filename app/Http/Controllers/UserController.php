@@ -97,6 +97,10 @@ class UserController extends Controller implements HasMiddleware
      */
     public function update(Request $request, User $user)
     {
+        // Example logic
+        if (auth()->id() === $user->id) {
+            return back()->with('error', 'You cannot update your own account.');
+        }
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:users,email,'.$user->id],
@@ -117,8 +121,8 @@ class UserController extends Controller implements HasMiddleware
      */
     public function destroy(User $user)
     {
-        if ($user->hasRole('admin') || $user->id === 1) {
-            return back()->with('error', 'Admin account cannot be deleted.');
+        if ($user->hasRole('super-admin') || $user->id === 1) {
+            return back()->with('error', 'Super Admin account cannot be deleted.');
         }
 
         if (auth()->id() === $user->id) {

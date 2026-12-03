@@ -94,7 +94,6 @@
                 name="per_page"
                 onchange="updatePerPage(this.value)"
                 :options="[
-                    1 => 1,
                     5 => 5,
                     10 => 10,
                     15 => 15,

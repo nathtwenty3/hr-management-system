@@ -13,8 +13,16 @@
     </body> --}}
 
     <body
-        class="flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat py-6 font-sans antialiased sm:py-12 bg-sky-200"
+        class="flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat py-6 font-sans antialiased sm:py-12"
         {{-- style="background-image: url('{{ asset('background.jpg') }}');" --}}
+        style="
+            background-image: radial-gradient(
+                circle 476px at 54.8% 51.5%,
+                rgba(168, 229, 253, 1) 0%,
+                rgba(244, 244, 254, 1) 42.3%,
+                rgba(244, 244, 254, 1) 100.2%
+            );
+        "
     >
         {{-- <div class="fixed inset-0 -z-10 bg-sky-950/10 backdrop-blur-xs"></div> --}}
 

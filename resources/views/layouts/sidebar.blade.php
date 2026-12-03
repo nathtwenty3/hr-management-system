@@ -29,7 +29,51 @@
         class="flex-1 scrollbar-thin space-y-1 px-3 py-5"
         {{-- :class="sidebarOpen ? 'overflow-y-auto ' : 'overflow-hidden'" --}}
     >
-        @can("view.dashboard")
+        {{-- @foreach (config("sidebar") as $item)
+            @can ($item["permission"])
+                <x-nav-item
+                    :route="$item['route']"
+                    :activeRoute="$item['activeRoute']"
+                    :icon="$item['icon']"
+                    :label="$item['label']"
+                />
+            @endcan
+        @endforeach --}}
+
+        @foreach (config("sidebar") as $item)
+            @if (isset($item["children"]))
+                @canany ($item["permission"])
+                    <x-nav-item-dropdown
+                        :route="$item['route']"
+                        :activeRoute="$item['activeRoute']"
+                        :icon="$item['icon']"
+                        :label="$item['label']"
+                    >
+                        @foreach ($item["children"] as $child)
+                            @can ($child["permission"])
+                                <x-nav-item
+                                    :route="$child['route']"
+                                    :activeRoute="$child['activeRoute']"
+                                    :icon="$child['icon']"
+                                    :label="$child['label']"
+                                />
+                            @endcan
+                        @endforeach
+                    </x-nav-item-dropdown>
+                @endcanany
+            @else
+                @can ($item["permission"])
+                    <x-nav-item
+                        :route="$item['route']"
+                        :activeRoute="$item['activeRoute']"
+                        :icon="$item['icon']"
+                        :label="$item['label']"
+                    />
+                @endcan
+            @endif
+        @endforeach
+
+        {{-- @can ("view.dashboard")
             <x-nav-item
                 route="dashboards"
                 activeRoute="dashboards"
@@ -47,13 +91,13 @@
             />
         @endcan
 
-        {{-- <span
+        <span
             x-show="sidebarOpen"
             x-transition.opacity
             x-transition.duration.200
             class="text-text-muted block px-3 pt-3 pb-2 text-xs font-semibold tracking-wider uppercase"
             >Management</span
-        > --}}
+        >
 
         @can ("view.departments")
             <x-nav-item
@@ -63,27 +107,6 @@
                 label="Departments"
             />
         @endcan
-
-        {{-- 
-        <x-nav-item-dropdown
-            route="leave-requests.index"
-            activeRoute="leave-requests.*"
-            icon="calendar-off"
-            label="Leave Requests"
-        >
-            <x-nav-item
-                route="users.index"
-                activeRoute="users.*"
-                icon="dot"
-                label="Subitem 1"
-            />
-            <x-nav-item
-                route="users.index"
-                activeRoute="users.*"
-                icon="dot"
-                label="Subitem 2"
-            />
-        </x-nav-item-dropdown> --}}
 
         @can ("view.positions")
             <x-nav-item
@@ -111,6 +134,7 @@
                 label="Roles"
             />
         @endcan
+
         @can ("view.permissions")
             <x-nav-item
                 route="permissions.index"
@@ -120,12 +144,18 @@
             />
         @endcan
 
-        <x-nav-item
-            route="reports.index"
+        <x-nav-item-dropdown
+            route="leave-requests.index"
+            activeRoute="leave-requests.*"
             icon="file-chart-column"
             label="Reports"
-        />
-
+        >
+            <x-nav-item
+                route="reports.index"
+                icon="file-chart-column"
+                label="Reports"
+            />
+        </x-nav-item-dropdown> --}}
     </nav>
 
     {{-- Logout --}}
@@ -139,7 +169,10 @@
             >
                 <button
                     type="button"
-                    x-on:click="$dispatch('open-modal', 'logout-confirm')"
+                    x-on:click="$dispatch('confirm-modal', {
+                        name: 'logout-confirm',
+                        action: '{{ route('logout') }}',
+                    })"
                     class="flex h-9 w-full items-center gap-3 rounded-sm px-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
                 >
                     <div class="shrink-0">
@@ -157,18 +190,25 @@
     </div>
 </aside>
 
-<x-modal name="logout-confirm" :maxWidth="'md'" focusable>
+<x-confirm-modal
+    name="logout-confirm"
+    title="Logout"
+    message="Are you sure you want to logout from your account?"
+    :maxWidth="'md'"
+    method="POST"
+    confirmText="Logout"
+    confirmColor="red"
+/>
+
+{{-- <x-modal name="logout-confirm" :maxWidth="'md'" focusable>
     <div class="px-2">
-        {{-- Content --}}
         <div class="flex items-start gap-4">
             <div class="flex-1">
                 <h2 class="text-text-main text-lg font-semibold">Logout</h2>
                 <p class="text-text-muted mt-1 text-sm">Are you sure you want to logout from your account?</p>
             </div>
         </div>
-        {{-- Actions --}}
         <div class="mt-6 flex justify-end gap-3">
-            {{-- Cancel --}}
             <button
                 type="button"
                 x-on:click="$dispatch('close-modal', 'logout-confirm')"
@@ -176,7 +216,6 @@
             >
                 Cancel
             </button>
-            {{-- Logout --}}
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button
@@ -188,4 +227,4 @@
             </form>
         </div>
     </div>
-</x-modal>
+</x-modal> --}}

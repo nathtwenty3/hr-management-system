@@ -78,36 +78,43 @@
 
 @endif --}}
 
-
 @php
     $types = [
-        'success' => [
-            'icon' => 'check-circle',
-            'icon-class' => 'text-green-600',
+        "success" => [
+            "icon" => "circle-check",
+            "icon-class" => "text-success",
+            "class" => "bg-linear-to-r from-green-50 to-white",
         ],
-        'warning' => [
-            'icon' => 'alert-triangle',
-            'icon-class' => 'text-yellow-600',
+        "warning" => [
+            "icon" => "alert-triangle",
+            "icon-class" => "text-warning",
+            "class" => "bg-linear-to-r from-yellow-50 to-white",
         ],
-        'info' => [
-            'icon' => 'info',
-            'icon-class' => 'text-blue-600',
+        "info" => [
+            "icon" => "info",
+            "icon-class" => "text-info",
+            "class" => "bg-linear-to-r from-blue-50 to-white",
         ],
-        'error' => [
-            'icon' => 'x-circle',
-            'icon-class' => 'text-red-600',
+        "error" => [
+            "icon" => "x-circle",
+            "icon-class" => "text-error",
+            "class" => "bg-linear-to-r from-red-50 to-white",
         ],
     ];
 
-    // $testType = 'success'; 
+    // $testType = "info";
 
-    // $alertType = $testType ?? collect(array_keys($types))
-    //     ->first(fn ($type) => session()->has($type));
+    // $alertType =
+    //     $testType ??
+    //     collect(array_keys($types))->first(fn($type) => session()->has($type));
 
-    // $message = $testType ? 'This is a test alert message!' : ($alertType ? session($alertType) : null);
-    
+    // $message = $testType
+    //     ? "This is a test alert message!"
+    //     : ($alertType
+    //         ? session($alertType)
+    //         : null);
+
     // $alert = $alertType ? $types[$alertType] : null;
-
 
     $alertType = collect(array_keys($types))
         ->first(fn ($type) => session()->has($type));
@@ -143,12 +150,12 @@
     >
         <!-- Neutral box classes (border, background, and text) -->
         <div
-            class="pointer-events-auto flex w-fit max-w-md min-w-70 items-center gap-3 rounded border border-border bg-bg px-4 py-3 text-sm font-medium text-text-main shadow-lg"
+            class="pointer-events-auto flex w-fit max-w-md min-w-70 items-center gap-3 rounded {{ $alert['class'] }} border border-border px-4 py-4 text-sm font-medium text-text-main shadow-lg"
         >
             {{-- Icon (Only this gets the color now) --}}
             <x-dynamic-component
                 :component="'lucide-' . $alert['icon']"
-                class="h-4 w-4 shrink-0 {{ $alert['icon-class'] }}"
+                class="h-4.5 w-4.5 shrink-0 {{ $alert['icon-class'] }}"
             />
 
             {{-- Message --}}

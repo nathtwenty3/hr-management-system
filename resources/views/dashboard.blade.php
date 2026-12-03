@@ -12,11 +12,13 @@
         class="mt-4 flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
     >
         <div>
-            <h1 class="text-text-main text-2xl font-semibold">Overview</h1>
+            {{-- <h1 class="text-text-main text-2xl font-semibold">Overview</h1> --}}
+            <h1 class="text-text-main text-2xl font-semibold">
+                This only ui not working</h1>
             <p class="mt-1 text-sm text-gray-500">Welcome back. Here is what's happening across your organization today.</p>
         </div>
 
-        <div class="flex items-center gap-3">
+        {{-- <div class="flex items-center gap-3">
             <a
                 href="#"
                 class="border-border bg-bg inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
@@ -28,14 +30,14 @@
             </a>
             <a
                 href="#"
-                class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700"
             >
                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
                 </svg>
                 Add Employee
             </a>
-        </div>
+        </div> --}}
     </div>
 
     {{-- Row 1: KPI Statistics Cards --}}
@@ -149,7 +151,7 @@
                     <div class="flex items-center gap-4 text-xs">
                         <span class="flex items-center gap-1.5 text-gray-600">
                             <span
-                                class="h-2.5 w-2.5 rounded-full bg-indigo-600"
+                                class="h-2.5 w-2.5 rounded-full bg-primary"
                             ></span>
                             On-site
                         </span>
@@ -186,7 +188,7 @@
                                     style="height: {{ $item['remote'] }}"
                                 ></div>
                                 <div
-                                    class="w-full bg-indigo-600 transition-all"
+                                    class="w-full bg-primary transition-all"
                                     style="height: {{ $item['onsite'] }}"
                                 ></div>
                             </div>
@@ -210,7 +212,7 @@
                         Employee Directory Snapshot
                     </h2>
                     <a
-                        href="#"
+                        href="{{ route('employees.index') }}"
                         class="text-xs font-medium text-indigo-600 hover:text-indigo-800"
                         >View all employees &rarr;</a
                     >
@@ -223,7 +225,7 @@
                             <tr>
                                 <th class="px-6 py-3 font-medium">Employee</th>
                                 <th class="px-6 py-3 font-medium">
-                                    Department
+                                    Department      
                                 </th>
                                 <th class="px-6 py-3 font-medium">Status</th>
                                 <th class="px-6 py-3 text-right font-medium">
@@ -352,7 +354,7 @@
                         <div class="mt-3 flex gap-2">
                             <button
                                 type="button"
-                                class="flex-1 rounded-md bg-indigo-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+                                class="flex-1 rounded-md bg-primary px-2.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
                             >
                                 Approve
                             </button>
@@ -377,7 +379,7 @@
                         <div class="mt-3 flex gap-2">
                             <button
                                 type="button"
-                                class="flex-1 rounded-md bg-indigo-600 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
+                                class="flex-1 rounded-md bg-primary px-2.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700"
                             >
                                 Approve
                             </button>
@@ -409,7 +411,7 @@
                             class="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-gray-100"
                         >
                             <div
-                                class="h-full rounded-full bg-indigo-600"
+                                class="h-full rounded-full bg-primary"
                                 style="width: 34%"
                             ></div>
                         </div>

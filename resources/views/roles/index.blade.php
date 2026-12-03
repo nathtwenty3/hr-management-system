@@ -194,7 +194,7 @@
                                                 x-data
                                                 class="hover:bg-bg-alt gap-2 rounded p-2 text-red-500"
                                                 x-on:click="
-                                                    $dispatch('delete-confirm', {                                                    
+                                                    $dispatch('confirm-modal', {                                                    
                                                         name: 'delete-role',
                                                         action: '{{ route('roles.destroy', $role) }}',
                                                         itemName: '{{ $role->name }}'
@@ -228,9 +228,12 @@
     </div>
 </x-app-layout>
 
-<x-confirm-delete-modal
+<x-confirm-modal
     name="delete-role"
     title="Delete Role"
     description="Are you sure you want to delete this role?"
     maxWidth="md"
+    method="DELETE"
+    confirmText="Delete"
+    confirmColor="red"
 />

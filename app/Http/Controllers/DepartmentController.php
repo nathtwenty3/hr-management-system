@@ -37,7 +37,7 @@ class DepartmentController extends Controller implements HasMiddleware
         //         ->paginate(15)
         //         ->withQueryString();
 
-        $perPage = in_array($request->query('per_page'), [1, 5, 10, 15, 25, 50])
+        $perPage = in_array($request->query('per_page'), [5, 10, 15, 25, 50])
             ? (int) $request->query('per_page')
             : 10;
 

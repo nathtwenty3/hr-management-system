@@ -28,11 +28,15 @@
     </div>
 
     <div class="mt-7">
+        <label for="name" class="text-text-main mb-4 block text-sm font-medium">
+            Assign Permissions
+        </label>
+        
         <div class="grid grid-cols-3 gap-3">
             @foreach ($permissionGroups as $group => $permissions)
                 <div class="border-border rounded border">
                     <div class="border-border border-b px-4 py-2">
-                        <h4 class="text-text-main font-medium capitalize">
+                        <h4 class="text-text-main text-sm font-medium capitalize">
                             {{
                                 Str::headline(
                                     $group,

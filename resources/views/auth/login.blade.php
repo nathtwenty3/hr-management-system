@@ -4,9 +4,24 @@
             class="border-border bg-bg flex flex-col justify-center rounded-md border p-8 drop-shadow-lg"
             x-data="{ loading: false }"
         >
-            <div class="mb-8">
-                <h2 class="text-2xl font-bold text-gray-900">Welcome back</h2>
-                <p class="mt-2 font-sans text-gray-500">Sign in to your account</p>
+            <div class="mb-6">
+                <img
+                    src="{{ asset('logo.webp') }}"
+                    alt="Logo"
+                    class="mb-6 h-6 w-auto"
+                />
+                <h2 class="text-2xl font-bold text-gray-900">
+                    {{
+                        __(
+                            "Login to your account",
+                        )
+                    }}
+                </h2>
+                <p class="mt-2 font-sans text-gray-500">{{
+                    __(
+                        "Enter your email and password to access your account",
+                    )
+                }}</p>
             </div>
 
             {{-- @if ($errors->has('auth_failed'))
@@ -29,6 +44,7 @@
                         loading = false;
                     }, 5000);
                 " --}}
+                {{-- x-on:submit="loading = true" --}}
                 @@submit="loading = true"
             >
                 @csrf
@@ -48,7 +64,7 @@
                             :value="old('email')"
                             placeholder="name@example.com"
                             class="block w-full pr-10 pl-10"
-                            value="admin@gmail.com"
+                            value="@gmail.com"
                         />
                     </div>
                     <x-input-error
@@ -81,7 +97,6 @@
                             autocomplete="current-password"
                             placeholder="Enter your password"
                             class="block w-full pr-10 pl-10"
-                            value="Admin@123"
                         />
 
                         <button

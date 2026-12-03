@@ -69,8 +69,6 @@ class RoleController extends Controller implements HasMiddleware
             ],
         ]);
 
-        // dd($validated);
-
         $role = Role::create([
             'name' => $validated['name'],
         ]);
@@ -119,6 +117,14 @@ class RoleController extends Controller implements HasMiddleware
      */
     public function destroy(Role $role)
     {
+        if (in_array($role->name, ['admin', 'super-admin'])) {
+            return back()->with('error', 'cannot delete this role.');
+        }
+
+        if ($role->users()->count() > 0) {
+            return back()->with('error', 'cannot delete role with assigned users.');
+        }
+
         $role->delete();
 
         return $this->redirectAfterSave('Role deleted successfully.');

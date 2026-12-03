@@ -58,7 +58,7 @@
             </div> --}}
 
             {{-- User avatar --}}
-            <x-dropdown align="right" width="auto">
+            <x-dropdown align="right" width="64">
                 <x-slot name="trigger">
                     <div
                         class="border-border flex cursor-pointer items-center gap-3 border-l pl-4"
@@ -69,7 +69,7 @@
                             <span class="text-sm font-semibold text-green-700">
                                 {{
                                     strtoupper(
-                                        substr(auth()->user()?->name ?? '', 0, 1),
+                                        substr(auth()->user()?->name ?? "", 0, 1),
                                     )
                                 }}
                             </span>
@@ -79,7 +79,7 @@
                             <p class="text-sm font-semibold text-gray-800">
                                 {{
                                     ucfirst(
-                                        strtolower(auth()->user()?->name ?? ''),
+                                        strtolower(auth()->user()?->name ?? ""),
                                     )
                                 }} ({{
                                     Auth::user()
@@ -95,9 +95,7 @@
                 {{-- dropdown content --}}
                 <x-slot name="content">
                     <x-dropdown-link>
-                        <div
-                            class="flex items-center gap-3"
-                        >
+                        <div class="flex items-center gap-3">
                             <div
                                 class="flex h-8 w-8 items-center justify-center rounded-full bg-green-100"
                             >
@@ -122,46 +120,14 @@
                             </div>
                         </div>
                     </x-dropdown-link>
-                    <x-dropdown-link
-                        :href="route('profile.edit')"
-                        class="flex items-center gap-2"
-                    >
-                        <x-lucide-user class="h-4 w-4" />
-                        Profile
-                    </x-dropdown-link>
-                    <x-dropdown-link> Testing </x-dropdown-link>
+                    {{-- <x-dropdown-link>
+                        <div class="flex items-center gap-2">
+                            <x-lucide-user class="h-4 w-4" />
+                            <span>Profile</span>
+                        </div>
+                    </x-dropdown-link> --}}
                 </x-slot>
             </x-dropdown>
         </div>
-
-        <!-- Example using Laravel Breeze Blade Dropdown Component -->
-        {{-- <x-dropdown align="right" width="48">
-            <x-slot name="trigger">
-                <button class="text-gray-500 hover:text-gray-700">
-                    Actions ⚙️
-                </button>
-            </x-slot>
-
-            <x-slot name="content">
-                <!-- These are navigation links and actions, NOT form values -->
-                <x-dropdown-link :href="route('employees.show', $employee)">
-                    View Profile
-                </x-dropdown-link>
-                <x-dropdown-link :href="route('employees.edit', $employee)">
-                    Edit Details
-                </x-dropdown-link>
-                <hr />
-                <form method="POST">
-                    @csrf
-                    @method ('DELETE')
-                    <button
-                        type="submit"
-                        class="block w-full px-4 py-2 text-left text-red-600 hover:bg-gray-100"
-                    >
-                        Terminate
-                    </button>
-                </form>
-            </x-slot>
-        </x-dropdown> --}}
     </div>
 </header>

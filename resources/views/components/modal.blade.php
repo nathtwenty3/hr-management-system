@@ -148,7 +148,6 @@ $maxWidth = [
     x-cloak
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs"
 >
-    {{-- Modal Panel --}}
     <div
         x-show="show"
         class="relative p-6 mb-6 bg-white rounded overflow-hidden shadow-xl transform transition-all sm:w-full {{ $maxWidth }} sm:mx-auto"
@@ -159,7 +158,6 @@ $maxWidth = [
         x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
         x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
     >
-        <!-- Close Button -->
         <button
             type="button"
             @click="show = false"

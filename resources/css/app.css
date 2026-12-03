@@ -42,10 +42,10 @@ th {
     --color-text-muted: theme(colors.gray.500);
 
     /* Status / Feedback */
-    --color-success: theme(colors.green.500);
-    --color-warning: theme(colors.yellow.500);
-    --color-error: theme(colors.red.500);
-    --color-info: theme(colors.blue.500);
+    --color-success: theme(colors.green.600);
+    --color-warning: theme(colors.yellow.600);
+    --color-info: theme(colors.blue.600);
+    --color-error: theme(colors.red.600);
 
     /* Borders */
     --color-border: theme(colors.gray.200);

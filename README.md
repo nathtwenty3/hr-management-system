@@ -1,1 +1,3 @@
-pa make:view employees.index && pa make:view employees.create && pa make:view employees.edit && pa make:view employees._form
+
+username: admin@gmail.com
+password: Admin@123

@@ -31,20 +31,6 @@
                     <div
                         class="flex flex-col px-3 py-4 sm:flex-row sm:items-center sm:justify-between"
                     >
-                        @if (request("sort"))
-                            <input
-                                type="hidden"
-                                name="sort"
-                                value="{{ request('sort') }}"
-                            />
-                        @endif
-                        @if (request("direction"))
-                            <input
-                                type="hidden"
-                                name="direction"
-                                value="{{ request('direction') }}"
-                            />
-                        @endif
                         <form
                             method="GET"
                             action="{{ url()->current() }}"
@@ -109,33 +95,7 @@
                         </form>
                     </div>
                     <div class="flex items-center justify-end gap-2 px-3 py-4">
-                        <x-dropdown
-                            align="right"
-                            width="48"
-                            class="flex items-center gap-2"
-                        >
-                            <x-slot name="trigger">
-                                <button
-                                    class="border-border text-text-muted hover:bg-bg-alt flex h-8 items-center gap-2 rounded border px-3 text-sm"
-                                >
-                                    <x-lucide-filter class="h-4 w-4" />
-                                </button>
-                            </x-slot>
-                            <x-slot name="content">
-                                <x-dropdown-link
-                                    href="{{ request()->fullUrlWithQuery(['sort' => 'user_name', 'direction' => 'asc']) }}"
-                                    class="flex items-center gap-2 active:bg-bg-alt {{ (request('sort') === 'user_name' && request('direction') === 'asc') || (!request('sort') && !request('direction')) ? 'bg-bg-alt text-text-main' : '' }}"
-                                >
-                                    <span>Sort: A-Z</span>
-                                </x-dropdown-link>
-                                <x-dropdown-link
-                                    href="{{ request()->fullUrlWithQuery(['sort' => 'user_name', 'direction' => 'desc']) }}"
-                                    class="flex items-center gap-2 active:bg-bg-alt {{ request('sort') === 'user_name' && request('direction') === 'desc' ? 'bg-bg-alt text-text-main' : '' }}"
-                                >
-                                    <span>Sort: Z-A</span>
-                                </x-dropdown-link>
-                            </x-slot>
-                        </x-dropdown>
+
 
                         <!-- Add user button -->
                         @can ("create.users")
@@ -179,15 +139,13 @@
 
                         @forelse ($users as $user)
                             <tr x-show="!loading">
-                                <td class="px-6 odd:bg-white even:bg-gray-50">
+                                <td class="px-6">
                                     {{
                                         $users->firstItem() +
                                             $loop->index
                                     }}
                                 </td>
-                                <td class="px-6 font-medium text-gray-900">
-                                    {{ $user->name }}
-                                </td>
+                                <td class="px-6">{{ $user->name }}</td>
                                 <td class="text-text-muted px-6">
                                     {{ $user->email }}
                                 </td>
@@ -198,10 +156,10 @@
                                             ->join(" / ")
                                     }}
                                 </td>
-                                <td class="px-6">
+                                <td class="text-text-muted px-6">
                                     {{
                                         $user->created_at->format(
-                                            "Y-m-d",
+                                            "d M, Y",
                                         )
                                     }}
                                 </td>
@@ -223,7 +181,7 @@
                                                 x-data
                                                 class="hover:bg-bg-alt gap-2 rounded p-2 text-red-500"
                                                 x-on:click="
-                                                    $dispatch('delete-confirm', {                                                    
+                                                    $dispatch('confirm-modal', {                                                    
                                                         name: 'delete-user',
                                                         action: '{{ route('users.destroy', $user) }}',
                                                         itemName: '{{ $user->user_name }}'
@@ -257,9 +215,12 @@
     </div>
 </x-app-layout>
 
-<x-confirm-delete-modal
+<x-confirm-modal
     name="delete-user"
-    title="Delete Position"
+    title="Delete User"
     description="Are you sure you want to delete this user?"
     maxWidth="md"
+    method="DELETE"
+    confirmText="Delete"
+    confirmColor="red"
 />

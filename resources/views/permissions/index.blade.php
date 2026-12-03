@@ -174,7 +174,7 @@
                                 </td>
                                 <td class="px-4 text-right">
                                     <div class="flex justify-end gap-2">
-                                        @can ("update.permissions")
+                                        @can ("edit.permissions")
                                             <button
                                                 class="hover:bg-bg-alt rounded p-2 text-gray-500"
                                                 onclick="window.location.href='{{ route('permissions.edit', $permission) }}'"
@@ -189,7 +189,7 @@
                                                 x-data
                                                 class="hover:bg-bg-alt gap-2 rounded p-2 text-red-500"
                                                 x-on:click="
-                                                    $dispatch('delete-confirm', {                                                    
+                                                    $dispatch('confirm-modal', {                                                    
                                                         name: 'delete-permission',
                                                         action: '{{ route('permissions.destroy', $permission) }}',
                                                         itemName: '{{ $permission->name }}'
@@ -224,9 +224,12 @@
     </div>
 </x-app-layout>
 
-<x-confirm-delete-modal
+<x-confirm-modal
     name="delete-permission"
     title="Delete Permission"
     description="Are you sure you want to delete this permission?"
     maxWidth="md"
+    method="DELETE"
+    confirmText="Delete"
+    confirmColor="red"
 />

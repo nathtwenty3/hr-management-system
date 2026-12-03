@@ -161,7 +161,7 @@
                         </tr>
                     </thead>
 
-                    <tbody class="divide-border relative divide-y">
+                    <tbody class="divide-border relative divide-y ">
                         <tr x-show="loading">
                             <td colspan="6" class="text-center">
                                 <div
@@ -174,16 +174,16 @@
 
                         @forelse ($positions as $position)
                             <tr x-show="!loading">
-                                <td class="px-6 odd:bg-white even:bg-gray-50">
+                                <td class="px-6">
                                     {{
                                         $positions->firstItem() +
                                             $loop->index
                                     }}
                                 </td>
-                                <td class="px-6 font-medium text-gray-900">
+                                <td class="px-6">
                                     {{ $position->position_name }}
                                 </td>
-                                <td class="text-text-muted px-6">
+                                <td class="px-6">
                                     {{ $position->description }}
                                 </td>
                                 <td class="px-6">
@@ -218,7 +218,7 @@
                                                 x-data
                                                 class="hover:bg-bg-alt gap-2 rounded p-2 text-red-500"
                                                 x-on:click="
-                                                    $dispatch('delete-confirm', {                                                    
+                                                    $dispatch('confirm-modal', {                                                    
                                                         name: 'delete-position',
                                                         action: '{{ route('positions.destroy', $position) }}',
                                                         itemName: '{{ $position->position_name }}'
@@ -253,9 +253,12 @@
     </div>
 </x-app-layout>
 
-<x-confirm-delete-modal
+<x-confirm-modal
     name="delete-position"
     title="Delete Position"
     description="Are you sure you want to delete this position?"
     maxWidth="md"
+    method="DELETE"
+    confirmText="Delete"
+    confirmColor="red"
 />

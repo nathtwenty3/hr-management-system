@@ -188,16 +188,16 @@
 
                         @forelse ($departments as $department)
                             <tr x-show="!loading">
-                                <td class="px-6 odd:bg-white even:bg-gray-50">
+                                <td class="px-6">
                                     {{
                                         $departments->firstItem() +
                                             $loop->index
                                     }}
                                 </td>
-                                <td class="px-6 font-medium text-gray-900">
+                                <td class="px-6">
                                     {{ $department->department_name }}
                                 </td>
-                                <td class="text-text-muted px-6">
+                                <td class="px-6">
                                     {{ $department->description }}
                                 </td>
                                 <td class="px-6">
@@ -233,7 +233,7 @@
                                                 x-data
                                                 class="hover:bg-bg-alt gap-2 rounded p-2 text-red-500"
                                                 x-on:click="
-                                                    $dispatch('delete-confirm', {                                                    
+                                                    $dispatch('confirm-modal', {                                                    
                                                         name: 'delete-department',
                                                         action: '{{ route('departments.destroy', $department) }}',
                                                         itemName: '{{ $department->department_name }}'
@@ -268,11 +268,14 @@
     </div>
 </x-app-layout>
 
-<x-confirm-delete-modal
+<x-confirm-modal
     name="delete-department"
     title="Delete Department"
     description="Are you sure you want to delete this department?"
     maxWidth="md"
+    method="DELETE"
+    confirmText="Delete"
+    confirmColor="red"
 />
 
 {{-- <x-modal name="confirm-user-deletion" maxWidth="lg" focusable>
