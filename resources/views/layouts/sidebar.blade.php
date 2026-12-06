@@ -8,9 +8,20 @@
     >
         <a class="flex shrink-0 items-center gap-3">
             <div
+                :class="sidebarOpen ? 'hidden' : 'flex'"
+                x-transition:enter.scale.100
                 class="bg-primary flex h-9 w-9 shrink-0 items-center justify-center rounded"
             >
                 <span class="text-sm font-bold text-white">HR</span>
+            </div>
+            <div class="shrink-0">
+                <img
+                    src="{{ asset('logo.webp') }}"
+                    alt="Logo"
+                    :class="sidebarOpen ? 'flex' : 'hidden'"
+                    x-transition:enter.scale.100
+                    class="h-6 w-auto object-contain"
+                />
             </div>
 
             <div
@@ -29,17 +40,6 @@
         class="flex-1 scrollbar-thin space-y-1 px-3 py-5"
         {{-- :class="sidebarOpen ? 'overflow-y-auto ' : 'overflow-hidden'" --}}
     >
-        {{-- @foreach (config("sidebar") as $item)
-            @can ($item["permission"])
-                <x-nav-item
-                    :route="$item['route']"
-                    :activeRoute="$item['activeRoute']"
-                    :icon="$item['icon']"
-                    :label="$item['label']"
-                />
-            @endcan
-        @endforeach --}}
-
         @foreach (config("sidebar") as $item)
             @if (isset($item["children"]))
                 @canany ($item["permission"])

@@ -147,15 +147,20 @@ class DepartmentController extends Controller implements HasMiddleware
      */
     public function destroy(Department $department)
     {
-        $department->delete();
-
-        if (session('departments_url')) {
-            return redirect(session('departments_url'))
-                ->with('success', 'Department deleted successfully.');
+        if ($department->employees()->exists()) {
+            return redirect()
+                ->back()
+                ->with('error', 'Cannot delete department with associated employees.');
         }
 
-        return redirect()
-            ->route('departments.index')
-            ->with('success', 'Department deleted successfully.');
+        $department->delete();
+
+        return $this->redirectAfterSave('Department deleted successfully.');
+    }
+
+    private function redirectAfterSave(string $message)
+    {
+        return redirect(session('departments_url', route('departments.index')))
+            ->with('success', $message);
     }
 }

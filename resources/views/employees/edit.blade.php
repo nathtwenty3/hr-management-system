@@ -1,3 +1,46 @@
-<div>
-    <!-- If you do not have a consistent goal in life, you can not live it in a consistent way. - Marcus Aurelius -->
-</div>
+<x-app-layout>
+    <div class="mx-auto max-w-7xl py-6">
+        <div class="border-border rounded border bg-white p-6 shadow-sm">
+            <div class="mb-6">
+                <h2 class="text-lg font-semibold text-gray-800">
+                    Edit employee
+                </h2>
+            </div>
+
+            <form
+                data-resource-form
+                data-index-url="{{ route('employees.index') }}"
+                action="{{ route('employees.update', $employee->id) }}"
+                method="POST"
+                class="space-y-6"
+                x-data="{ loading: false }"
+                x-on:submit="loading = true"
+            >
+                @csrf
+                @method ("PUT")
+                @include ("employees._form")
+                <div
+                    class="border-border flex items-center justify-end gap-3 border-t pt-6"
+                >
+                    <a
+                        href="{{ route('employees.index')}}"
+                        class="border-border flex h-8 items-center rounded border px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    >
+                        Cancel
+                    </a>
+
+                    <x-primary-button
+                        type="submit"
+                        x-bind:disabled="loading"
+                        class="border-border inline-flex items-center gap-2"
+                    >
+                        <x-spinner size="sm" x-show="loading" />
+                        <span
+                            x-text="loading ? 'Updating...' : 'Update'"
+                        ></span>
+                    </x-primary-button>
+                </div>
+            </form>
+        </div>
+    </div>
+</x-app-layout>

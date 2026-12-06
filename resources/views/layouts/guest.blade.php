@@ -14,7 +14,7 @@
 
     <body
         class="flex min-h-screen items-center justify-center bg-cover bg-center bg-no-repeat py-6 font-sans antialiased sm:py-12"
-        {{-- style="background-image: url('{{ asset('background.jpg') }}');" --}}
+        {{-- style="background-image: url('{{ asset('blue_flower.jpg') }}');" --}}
         style="
             background-image: radial-gradient(
                 circle 476px at 54.8% 51.5%,

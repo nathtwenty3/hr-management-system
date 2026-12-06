@@ -27,6 +27,7 @@
 
             <x-breadcrumb />
         </div>
+        
 
         {{-- Right --}}
         <div class="flex items-center gap-4">

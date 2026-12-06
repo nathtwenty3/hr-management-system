@@ -74,12 +74,7 @@ class PositionController extends Controller implements HasMiddleware
 
         Position::create($validated);
 
-        $redirect = session('positions_url')
-            ? redirect(session('positions_url'))
-            : redirect()->route('positions.index');
-
-        return $redirect
-            ->with('success', 'Position created successfully.');
+        return $this->redirectAfterSave('Position created successfully.');
     }
 
     /**
@@ -118,15 +113,7 @@ class PositionController extends Controller implements HasMiddleware
 
         $position->update($validated);
 
-        // go to current url
-        if (session('positions_url')) {
-            return redirect(session('positions_url'))
-                ->with('success', 'Position updated successfully.');
-        }
-
-        return redirect()
-            ->route('positions.index')
-            ->with('success', 'Position updated successfully.');
+        return $this->redirectAfterSave('Position updated successfully.');
     }
 
     /**
@@ -134,15 +121,19 @@ class PositionController extends Controller implements HasMiddleware
      */
     public function destroy(Position $position)
     {
+        if ($position->employees()->exists()) {
+            return redirect()
+                ->back()
+                ->with('error', 'Cannot delete department with associated employees.');
+        }
         $position->delete();
 
-        if (session('positions_url')) {
-            return redirect(session('positions_url'))
-                ->with('success', 'Position deleted successfully.');
-        }
+        return $this->redirectAfterSave('Position deleted successfully.');
+    }
 
-        return redirect()
-            ->route('positions.index')
-            ->with('success', 'Position deleted successfully.');
+    private function redirectAfterSave(string $message)
+    {
+        return redirect(session('positions_url', route('positions.index')))
+            ->with('success', $message);
     }
 }

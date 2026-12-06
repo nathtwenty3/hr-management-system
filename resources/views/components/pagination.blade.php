@@ -9,8 +9,8 @@
         <div class="flex flex-wrap items-center gap-4">
             {{-- Left: Record Status Info --}}
             <p class="text-text-muted text-sm">Showing
-            <span class="font-medium text-gray-900">{{ $paginator->firstItem() }}</span>
-            to
+            {{-- <span class="font-medium text-gray-900">{{ $paginator->firstItem() }}</span>
+            to --}}
             <span class="font-medium text-gray-900">{{ $paginator->lastItem() }}</span>
             of
             <span class="font-medium text-gray-900">{{ $paginator->total() }}</span>
@@ -52,7 +52,7 @@
                     @foreach ($element as $page => $url)
                         @if ($page == $paginator->currentPage())
                             <a
-                                class="border-primary text-primary px-3 h-8 flex items-center justify-center rounded border text-sm font-semibold "
+                                class="bg-primary flex h-8 w-8 items-center justify-center rounded text-sm font-semibold text-white shadow-sm"
                                 aria-current="page"
                             >
                                 {{ $page }}
@@ -60,7 +60,7 @@
                         @else
                             <a
                                 href="{{ $url }}"
-                                class="bg-bg hover:bg-bg-alt px-3 flex h-8 items-center justify-center rounded p-2 text-sm text-gray-700"
+                                class="bg-bg hover:bg-bg-alt flex h-8 w-8 items-center justify-center rounded text-sm text-gray-700"
                             >
                                 {{ $page }}
                             </a>

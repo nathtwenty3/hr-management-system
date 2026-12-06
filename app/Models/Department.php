@@ -9,11 +9,15 @@ class Department extends Model
     protected $fillable = [
         'department_name',
         'description',
-        'created_at',
         'is_active',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
     ];
+
+    public function employees()
+    {
+        return $this->hasMany(Employee::class);
+    }
 }

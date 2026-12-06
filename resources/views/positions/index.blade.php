@@ -161,7 +161,7 @@
                         </tr>
                     </thead>
 
-                    <tbody class="divide-border relative divide-y ">
+                    <tbody class="divide-border relative divide-y">
                         <tr x-show="loading">
                             <td colspan="6" class="text-center">
                                 <div
@@ -184,7 +184,7 @@
                                     {{ $position->position_name }}
                                 </td>
                                 <td class="px-6">
-                                    {{ $position->description }}
+                                    {{ $position->description ?? 'N/A' }}
                                 </td>
                                 <td class="px-6">
                                     @if ($position->is_active)

@@ -18,8 +18,8 @@
             @click="dropdownOpen = !dropdownOpen"
             class="flex w-full gap-3 px-3 items-center rounded h-9 justify-between text-sm transition group
             {{ $isActive 
-                ? 'bg-bg-alt text-primary' 
-                : 'text-gray-500 hover:bg-bg-alt hover:text-text-main' 
+                ? 'bg-bg-alt text-text-main' 
+                : 'text-gray-500 hover:bg-bg-alt' 
             }}"
         >
             <div class="flex items-center gap-3">
@@ -27,7 +27,7 @@
                 <div class="flex shrink-0 items-center justify-center">
                     <x-dynamic-component
                         :component="'lucide-' . $icon"
-                        class="h-4 w-4 {{ $isActive ? 'text-primary' : 'text-text-muted group-hover:text-text-main' }}"
+                        class="h-4 w-4 {{ $isActive ? 'text-primary' : 'text-text-muted' }}"
                     />
                 </div>
                 <!-- Label -->

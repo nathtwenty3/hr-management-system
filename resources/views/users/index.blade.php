@@ -95,8 +95,6 @@
                         </form>
                     </div>
                     <div class="flex items-center justify-end gap-2 px-3 py-4">
-
-
                         <!-- Add user button -->
                         @can ("create.users")
                             <a

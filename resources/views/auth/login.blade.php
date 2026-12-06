@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="w-full max-w-md">
         <div
-            class="border-border bg-bg flex flex-col justify-center rounded-md border p-8 drop-shadow-lg"
+            class="border-border bg-bg/90 flex flex-col justify-center rounded-md border p-8 shadow-lg"
             x-data="{ loading: false }"
         >
             <div class="mb-6">

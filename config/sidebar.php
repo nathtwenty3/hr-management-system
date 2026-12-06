@@ -24,13 +24,20 @@ return [
     ],
     [
         'label' => 'User',
-        'icon' => 'users',
+        'icon' => 'user',
         'permission' => 'view.users',
         'route' => 'users.index',
         'activeRoute' => 'users.*',
     ],
     [
-        'label' => 'Role & Permission',
+        'label' => 'Employee',
+        'icon' => 'user-group',
+        'permission' => 'view.employees',
+        'route' => 'employees.index',
+        'activeRoute' => 'employees.*',
+    ],
+    [
+        'label' => 'Role and Permission',
         'icon' => 'shield-user',
         'permission' => ['view.roles', 'view.permissions'],
         'route' => 'roles.index',

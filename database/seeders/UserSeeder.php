@@ -16,7 +16,7 @@ class UserSeeder extends Seeder
             [
                 'name' => 'admin',
                 'email' => 'admin@gmail.com',
-                'password' => \Hash::make('Admin@123'),
+                'password' => \Hash::make('admin@123'),
             ],
             [
                 'name' => 'SuperAdmin',

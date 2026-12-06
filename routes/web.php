@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\DepartmentController;
+use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\ProfileController;
@@ -44,14 +45,11 @@ Route::middleware(['auth', 'verified', 'prevent-back'])->group(function () {
     Route::resource('users', UserController::class);
     Route::resource('roles', RoleController::class);
     Route::resource('permissions', PermissionController::class);
+    Route::resource('employees', EmployeeController::class);
 
     Route::get('/settings', function () {
         return view('settings.index');
     })->name('settings.index');
-
-    Route::get('/employees', function () {
-        return view('employees.index');
-    })->name('employees.index');
 
     Route::get('/reports', function () {
         return view('reports.index');

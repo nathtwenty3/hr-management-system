@@ -168,7 +168,7 @@
                     >
                         <tr>
                             <th class="px-6">№</th>
-                            <th class="px-6">Department</th>
+                            <th class="px-6">Department Name</th>
                             <th class="px-6">Description</th>
                             <th class="px-6">Status</th>
                             <th class="px-6 text-right">Action</th>
