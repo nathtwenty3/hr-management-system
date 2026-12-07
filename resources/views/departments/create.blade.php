@@ -1,10 +1,18 @@
 <x-app-layout>
-    <div class="mx-auto max-w-7xl py-6">
-        <div class="rounded border border-border bg-white p-6 shadow-sm">
+    <div class="mx-auto max-w-3xl">
+        <a
+            href="{{ route('departments.index')}}"
+            class="text-text-muted hover:text-text-main mb-3 flex h-8 max-w-fit items-center pr-3 text-sm font-medium"
+        >
+            <x-lucide-arrow-left class="mr-2 h-4 w-4" />
+            Back
+        </a>
+        <div class="border-border bg-bg rounded border p-6 shadow-sm">
             <div class="mb-6">
-                <h2 class="text-lg font-semibold text-gray-800">
+                <h2 class="text-text-main text-lg font-semibold">
                     Add Department
                 </h2>
+                <p class="mt-1 text-sm text-gray-500">Create a new department by filling out the form below.</p>
             </div>
 
             <form
@@ -19,15 +27,14 @@
                 @csrf
                 @include ("departments._form")
                 <div
-                    class="flex items-center justify-end gap-3 border-t border-border pt-6"
+                    class="border-border flex items-center justify-end gap-3 border-t pt-6"
                 >
                     <a
                         href="{{ route('departments.index')}}"
-                        class="flex h-8 items-center rounded border border-border px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                        class="border-border hover:bg-bg-alt flex h-8 items-center rounded border px-4 text-sm font-medium text-gray-700"
                     >
                         Cancel
                     </a>
-
                     <x-primary-button
                         type="submit"
                         x-bind:disabled="loading"
@@ -43,17 +50,3 @@
         </div>
     </div>
 </x-app-layout>
-
-{{-- <x-modal
-    name="create-department"
-    :show="$errors->any() && !old('_method')"
-    maxWidth="lg"
->
-    <h2 class="text-lg font-semibold text-gray-800 mb-4">Create Department</h2>
-
-    @include('departments._form', [
-        'department' => null,
-        'action'     => route('departments.store'),
-        'method'     => 'POST',
-    ])
-</x-modal> --}}

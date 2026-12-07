@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreImageRequest;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class EmployeeController extends Controller implements HasMiddleware
@@ -66,19 +68,13 @@ class EmployeeController extends Controller implements HasMiddleware
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(StoreImageRequest $request)
     {
         $validated = $request->validate([
-            'employee_code' => [
-                'string',
-                'max:50',
-                'unique:employees,employee_code',
-            ],
-
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
 
-            'gender' => ['nullable'],
+            'gender' => ['nullable', 'in:male,female,other'],
             'date_of_birth' => ['nullable', 'date', 'before:today'],
 
             'phone_number' => ['nullable', 'string', 'max:30'],
@@ -101,12 +97,36 @@ class EmployeeController extends Controller implements HasMiddleware
 
         $validated['status'] = $request->boolean('status');
 
-        // 2. Generate the next employee_code
-        $latestEmployee = Employee::latest('id')->first();
-        $nextNumber = $latestEmployee ? $latestEmployee->id + 1 : 1;
-        $validated['employee_code'] = 'EMP-'.str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+        if ($request->hasFile('profile_picture')) {
+            $validated['profile_picture'] = $request
+                ->file('profile_picture')
+                ->store('employees', 'public');
+        }
 
-        Employee::create($validated);
+        // dd([
+        //     'has_file' => $request->hasFile('profile_picture'),
+        //     'file' => $request->file('profile_picture'),
+        //     'mime' => $request->file('profile_picture')?->getMimeType(),
+        //     'extension' => $request->file('profile_picture')?->extension(),
+        // ]);
+
+        // $latestEmployee = Employee::latest('id')->first();
+        // $nextNumber = $latestEmployee ? $latestEmployee->id + 1 : 1;
+        // $validated['employee_code'] = 'EMP-'.str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
+
+        // Employee::create($validated);
+        \DB::transaction(function () use ($validated) {
+            $employee = Employee::create($validated);
+
+            $employee->employee_code = 'EMP-'.str_pad(
+                (string) $employee->id,
+                4,
+                '0',
+                STR_PAD_LEFT
+            );
+
+            $employee->save();
+        });
 
         return $this->redirectAfterSave('Employee created successfully.');
     }
@@ -131,13 +151,13 @@ class EmployeeController extends Controller implements HasMiddleware
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Employee $employee)
+    public function update(StoreImageRequest $request, Employee $employee)
     {
         $validated = $request->validate([
             'first_name' => ['required', 'string', 'max:100'],
             'last_name' => ['required', 'string', 'max:100'],
 
-            'gender' => ['nullable'],
+            'gender' => ['nullable', 'in:male,female,other'],
             'date_of_birth' => ['nullable', 'date', 'before:today'],
 
             'phone_number' => ['nullable', 'string', 'max:30'],
@@ -148,7 +168,6 @@ class EmployeeController extends Controller implements HasMiddleware
                 Rule::unique('employees', 'email')->ignore($employee->id),
             ],
             'address' => ['nullable', 'string'],
-
             'hire_date' => ['required', 'date'],
 
             'department_id' => ['required', 'exists:departments,id'],
@@ -162,7 +181,17 @@ class EmployeeController extends Controller implements HasMiddleware
 
         $validated['status'] = $request->boolean('status');
 
-        // dd($validated);
+        if ($request->hasFile('profile_picture')) {
+            $newPicture = $request->file('profile_picture')
+            ->store('employees', 'public');
+
+            // Delete the previous picture after storing the new one.
+            if ($employee->profile_picture) {
+                Storage::disk('public')->delete($employee->profile_picture);
+            }
+
+            $validated['profile_picture'] = $newPicture;
+        }
 
         $employee->update($validated);
 
@@ -174,6 +203,10 @@ class EmployeeController extends Controller implements HasMiddleware
      */
     public function destroy(Employee $employee)
     {
+        // if ($employee->profile_picture) {
+        //     Storage::disk('public')->delete($employee->profile_picture);
+        // }
+
         $employee->delete();
 
         return $this->redirectAfterSave('Employee deleted successfully.');

@@ -22,7 +22,7 @@
                 window.addEventListener('beforeunload', () => (loading = true));
             "
             x-cloak
-            class="border-border overflow-hidden rounded border bg-white shadow-xs"
+            class="border-border bg-bg rounded border shadow-xs"
         >
             {{-- Search and Filter --}}
             <div class="flex justify-between">
@@ -73,7 +73,7 @@
                                     <x-lucide-search class="h-4 w-4" />
                                 </button>
                             </span>
-                            
+
                             <x-text-input
                                 type="text"
                                 name="search"
@@ -130,10 +130,9 @@
                     >
                         <tr>
                             {{-- <th class="px-6">№</th> --}}
-                            <th class="px-6">Employee ID</th>
+                            <th class="px-6">ID</th>
                             <th class="px-6">Name</th>
-                            <th class="px-6">Email</th>
-                            <th class="px-6">Phone</th>
+                            <th class="px-6">Contact</th>
                             <th class="px-6">Position</th>
                             <th class="px-6">Department</th>
                             <th class="px-6">Hire Date</th>
@@ -153,42 +152,49 @@
                                 </td> --}}
 
                                 <td class="px-6 py-2">
-                                    <div class="text-xs">
-                                        {{ $employee->employee_code }}
-                                    </div>
+                                    <div>{{ $employee->employee_code }}</div>
                                 </td>
 
                                 <td class="px-6 py-2">
                                     <div class="flex items-center gap-2">
                                         <div
-                                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-green-100 text-xs font-medium text-green-500"
+                                            class="bg-bg border-border flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-sm font-medium text-green-400"
                                         >
-                                            {{
-                                                strtoupper(
-                                                    substr($employee->first_name, 0, 1),
-                                                )
-                                            }} {{
-                                                strtoupper(
-                                                    substr($employee->last_name, 0, 1),
-                                                )
-                                            }}
+                                            @if ($employee->profile_picture)
+                                                <img
+                                                    src="{{ Storage::url($employee->profile_picture) }}"
+                                                    alt="{{ $employee->full_name }}"
+                                                    class="h-10 w-10 rounded-full object-cover"
+                                                />
+                                            @else
+                                                <span aria-hidden="true">
+                                                    {{
+                                                        strtoupper(
+                                                            substr($employee->first_name ?? "", 0, 1) .
+                                                                substr($employee->last_name ?? "", 0, 1),
+                                                        )
+                                                    }}
+                                                </span>
+                                            @endif
                                         </div>
-                                        <span>{{ $employee->full_name }}</span>
+
+                                        {{ $employee->full_name }}
                                     </div>
                                 </td>
 
                                 <td class="px-6 py-2">
-                                    {{
-                                        $employee->email ?:
-                                            "—"
-                                    }}
-                                </td>
-
-                                <td class="px-6 py-2">
-                                    {{
-                                        $employee->phone_number ?:
-                                            "—"
-                                    }}
+                                    <div>
+                                        {{
+                                            $employee->email ?:
+                                                "-"
+                                        }}
+                                    </div>
+                                    <span class="text-text-muted">
+                                        {{
+                                            $employee->phone_number ?:
+                                                "—"
+                                        }}
+                                    </span>
                                 </td>
 
                                 <td class="px-6 py-2">
@@ -228,51 +234,63 @@
 
                                 {{-- Actions --}}
 
-                                {{-- <td class="px-7 py-2">
-                                    <x-dropdown alight="right">
-                                        <x-slot name="trigger">
-                                            <button
-                                                type="button"
-                                                class="text-text-main hover:bg-bg-alt flex items-center gap-2 rounded px-2 py-1 text-sm focus:outline-none"
-                                            >
-                                                <x-lucide-more-vertical
-                                                    class="h-4 w-4"
-                                                />
-                                            </button>
-                                        </x-slot>
-
-                                        <x-slot name="content">
-                                            @can ("update.employees")
-                                                <x-dropdown-link
-                                                    href="{{ route('employees.edit', $employee) }}"
+                                <td class="px-6 py-2 text-right">
+                                    @canany (["edit.employees", "delete.employees"])
+                                        <x-dropdown
+                                            align="right"
+                                            width="48"
+                                            teleport
+                                        >
+                                            <x-slot name="trigger">
+                                                <button
+                                                    type="button"
+                                                    class="hover:bg-bg-alt rounded p-2 text-gray-500"
+                                                    aria-label="Employee actions"
                                                 >
-                                                    Edit
-                                                </x-dropdown-link>
-                                            @endcan
-
-                                            @can ("delete.employees")
-                                                <x-dropdown-link
-                                                    x-data
-                                                    x-on:click.prevent="
-                                                        $dispatch('delete-confirm', {
-                                                            name: 'delete-employee',
-                                                            action: '{{ route('employees.destroy', $employee) }}',
-                                                            itemName: @js($employee->full_name)
-                                                        })
-                                                    "
-                                                >
-                                                    Delete
-
-                                                    <x-lucide-trash-2
+                                                    <x-lucide-more-vertical
                                                         class="h-4 w-4"
                                                     />
-                                                </x-dropdown-link>
-                                            @endcan
-                                        </x-slot>
-                                    </x-dropdown>
-                                </td> --}}
+                                                </button>
+                                            </x-slot>
 
-                                <td class="px-6 py-2 text-right">
+                                            <x-slot name="content">
+                                                @can ("edit.employees")
+                                                    <x-dropdown-link
+                                                        href="{{ route('employees.edit', $employee) }}"
+                                                        class="flex w-full items-center gap-2 px-3 py-2 text-sm"
+                                                    >
+                                                        <x-lucide-edit-2
+                                                            class="h-4 w-4"
+                                                        />
+                                                        Edit
+                                                    </x-dropdown-link>
+                                                @endcan
+
+                                                @can ("delete.employees")
+                                                    <button
+                                                        type="button"
+                                                        class="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-500 hover:bg-red-50"
+                                                        x-on:click="
+                                                            open = false;
+                                                            $dispatch('confirm-modal', {
+                                                                name: 'delete-employee',
+                                                                action: '{{ route('employees.destroy', $employee) }}',
+                                                                itemName: @js($employee->full_name)
+                                                            });
+                        "
+                                                    >
+                                                        <x-lucide-trash
+                                                            class="h-4 w-4"
+                                                        />
+                                                        Delete
+                                                    </button>
+                                                @endcan
+                                            </x-slot>
+                                        </x-dropdown>
+                                    @endcanany
+                                </td>
+
+                                {{-- <td class="px-6 py-2 text-right">
                                     <div class="flex justify-end gap-2">
                                         @can ("edit.employees")
                                             <button
@@ -302,7 +320,7 @@
                                             </button>
                                         @endcan
                                     </div>
-                                </td>
+                                </td> --}}
                             </tr>
 
                         @empty

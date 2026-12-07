@@ -11,7 +11,6 @@ class DashboardController extends Controller
     public function index()
     {
         return view('dashboard', [
-            'stats' => $this->getOverviewStats(),
             'employeesByDept' => $this->getEmployeesByDepartment(),
             'employeesByPos' => $this->getEmployeesByPosition(),
             'departmentCounts' => $this->getDepartmentEmployeeCounts(),

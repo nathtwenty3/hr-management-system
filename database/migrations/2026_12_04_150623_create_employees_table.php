@@ -12,7 +12,7 @@ return new class extends Migration {
     {
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
-            $table->string('employee_code', 50)->unique();
+            $table->string('employee_code', 50)->nullable()->unique();
             $table->string('first_name', 100);
             $table->string('last_name', 100);
             $table->string('gender', 20)->nullable();

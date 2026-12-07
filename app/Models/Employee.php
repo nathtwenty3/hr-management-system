@@ -17,6 +17,7 @@ class Employee extends Model
         'phone_number',
         'email',
         'address',
+        'profile_picture',
         'hire_date',
         'department_id',
         'position_id',
@@ -28,6 +29,7 @@ class Employee extends Model
         return [
             'date_of_birth' => 'date',
             'hire_date' => 'date',
+            'profile_picture' => 'string',
             'status' => 'boolean',
         ];
     }

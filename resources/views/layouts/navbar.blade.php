@@ -27,7 +27,6 @@
 
             <x-breadcrumb />
         </div>
-        
 
         {{-- Right --}}
         <div class="flex items-center gap-4">
@@ -82,12 +81,16 @@
                                     ucfirst(
                                         strtolower(auth()->user()?->name ?? ""),
                                     )
-                                }} ({{
-                                    Auth::user()
-                                        ->roles->pluck("name")
-                                        ->implode(", ")
-                                }})
+                                }}
                             </p>
+                            <span class="text-sm text-gray-500">
+                                {{
+                                    auth()
+                                        ->user()
+                                        ?->roles->pluck("name")
+                                        ->join(", ") ?? "No roles"
+                                }}
+                            </span>
                         </div>
                         <x-lucide-chevron-down class="h-4 w-4 text-gray-400" />
                     </div>

@@ -9,6 +9,22 @@
     display: none !important;
 }
 
+/* Thin scrollbars */
+/* * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-text-muted) transparent;
+}
+
+*::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background-color: var(--color-text-muted);
+    border-radius: 9999px;
+} */
+
 td {
     height: 2.5rem;
 }
@@ -20,10 +36,13 @@ th {
     background-color: var(--color-bg-alt);
 } */
 
+
+
 @theme {
     /* Fonts style */
     /* --font-sans: "Inter", sans-serif; */
-    --font-sans: "Outfit";
+    --font-sans: "Inter";
+    /* --font-sans: "Outfit"; */
 
     /* Brand / Primary */
     --color-primary: theme(colors.sky.600);

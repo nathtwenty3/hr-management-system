@@ -1,8 +1,15 @@
 <x-app-layout>
-    <div class="mx-auto max-w-5xl py-6">
-        <div class="rounded border border-border bg-white p-6 shadow-sm">
+    <div class="mx-auto max-w-5xl">
+        <a
+            href="{{ route('roles.index')}}"
+            class="text-text-muted hover:text-text-main mb-3 flex h-8 max-w-fit items-center pr-3 text-sm font-medium"
+        >
+            <x-lucide-arrow-left class="mr-2 h-4 w-4" />
+            Back
+        </a>
+        <div class="border-border bg-bg rounded border p-6 shadow-sm">
             <div class="mb-6">
-                <h2 class="text-lg font-semibold text-gray-800">
+                <h2 class="text-text-main text-lg font-semibold">
                     Edit Permission
                 </h2>
             </div>
@@ -20,15 +27,8 @@
                 @method ("PUT")
                 @include ("permissions._form")
                 <div
-                    class="flex items-center justify-end gap-3 border-t border-border pt-6"
+                    class="border-border flex items-center justify-start gap-3 border-t pt-6"
                 >
-                    <a
-                        href="{{ route('permissions.index')}}"
-                        class="flex h-8 items-center rounded border border-border px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"
-                    >
-                        Cancel
-                    </a>
-
                     <x-primary-button
                         type="submit"
                         x-bind:disabled="loading"
@@ -37,8 +37,13 @@
                         <x-spinner size="sm" x-show="loading" />
                         <span
                             x-text="loading ? 'Updating...' : 'Update'"
-                        ></span>
-                    </x-primary-button>
+                        ></span> </x-primary-button
+                    ><a
+                        href="{{ route('permissions.index')}}"
+                        class="border-border flex h-8 items-center rounded border px-4 text-sm font-medium text-gray-700 hover:bg-gray-50"
+                    >
+                        Cancel
+                    </a>
                 </div>
             </form>
         </div>

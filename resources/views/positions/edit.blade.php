@@ -1,10 +1,18 @@
 <x-app-layout>
-    <div class="mx-auto max-w-6xl py-6">
-        <div class="rounded-md border border-border bg-white p-6 shadow-sm">
-            <div class="mb-4">
-                <h2 class="text-xl font-semibold text-gray-800">
+    <div class="mx-auto max-w-3xl">
+        <a
+            href="{{ route('positions.index')}}"
+            class="text-text-muted hover:text-text-main mb-3 flex h-8 max-w-fit items-center pr-3 text-sm font-medium"
+        >
+            <x-lucide-arrow-left class="mr-2 h-4 w-4" />
+            Back
+        </a>
+        <div class="border-border bg-bg rounded border p-6 shadow-sm">
+            <div class="mb-6">
+                <h2 class="text-text-main text-lg font-semibold">
                     Edit Position
                 </h2>
+                <p class="mt-1 text-sm text-gray-500">Update the position information</p>
             </div>
 
             <form
@@ -21,7 +29,7 @@
                 @include ("positions._form")
 
                 <div
-                    class="flex items-center justify-end gap-3 border-t border-border pt-6"
+                    class="border-border flex items-center justify-end gap-3 border-t pt-6"
                 >
                     <a
                         href="{{ route('positions.index') }}"

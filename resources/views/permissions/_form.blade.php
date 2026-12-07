@@ -1,12 +1,7 @@
 @props (["permission" => null])
 
 <div>
-    <label
-        for="name"
-        class="mb-2 block text-sm font-medium text-text-main"
-    >
-        Permission Name
-    </label>
+    <x-input-label for="name"> Permission Name </x-input-label>
 
     <x-text-input
         type="text"

@@ -50,12 +50,11 @@
     </div>
 </x-app-layout> --}}
 
-
 <x-app-layout>
     <div class="mx-auto max-w-7xl">
         <a
             href="{{ route('roles.index')}}"
-            class="flex max-w-fit h-8 pr-3 mb-3 items-center text-sm font-medium text-text-muted hover:text-text-main"
+            class="text-text-muted hover:text-text-main mb-3 flex h-8 max-w-fit items-center pr-3 text-sm font-medium"
         >
             <x-lucide-arrow-left class="mr-2 h-4 w-4" />
             Back
@@ -78,7 +77,7 @@
                 @csrf
                 @include ("roles._form")
                 <div
-                    class="border-border justify-end flex items-center gap-3 border-t pt-6"
+                    class="border-border flex items-center justify-end gap-3 border-t pt-6"
                 >
                     <a
                         href="{{ route('roles.index')}}"

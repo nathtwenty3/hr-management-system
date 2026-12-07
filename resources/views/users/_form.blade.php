@@ -4,8 +4,8 @@
     $defaultSelected = $user ? $user->roles->pluck("name")->all() : [];
     $selectedRoles = old("roles", $defaultSelected);
 
-    $currentRoles = old('roles', $hasRoles->toArray());
-    $isSelf       = $user->id === auth()->id();
+    $currentRoles = old("roles", $hasRoles->toArray());
+    $isSelf = $user->id === auth()->id();
 @endphp
 
 <div class="grid sm:grid-cols-1 lg:grid-cols-2">
@@ -78,7 +78,6 @@
         </div>
 
         <!-- Confirm Password -->
-        <!-- Confirm Password -->
         <div class="mt-4" x-data="{ showConfirmPassword: false }">
             <x-input-label
                 for="password_confirmation"
@@ -136,8 +135,6 @@
                         ))
                     class="border-border accent-primary focus:ring-primary rounded"
                 /> --}}
-
-                
 
                 <x-toggle
                     id="roles-{{ Str::slug($role->name) }}"

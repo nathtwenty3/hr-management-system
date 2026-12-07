@@ -1,12 +1,7 @@
 @props (["position" => null])
 
 <div>
-    <label
-        for="position_name"
-        class="mb-2 block text-sm font-medium text-text-main"
-    >
-        Position Name
-    </label>
+    <x-input-label for="position_name"> Position Name </x-input-label>
 
     <x-text-input
         type="text"
@@ -14,7 +9,7 @@
         name="position_name"
         value="{{ old('position_name', $position?->position_name) }}"
         placeholder="e.g. Software Engineer"
-        class="w-xl"
+        class="w-full"
     />
 
     @error ("position_name")
@@ -24,12 +19,7 @@
 
 {{-- Description --}}
 <div>
-    <label
-        for="description"
-        class="mb-2 block text-sm font-medium text-text-main"
-    >
-        Description
-    </label>
+    <x-input-label for="description"> Description </x-input-label>
 
     <x-textarea-input
         id="description"

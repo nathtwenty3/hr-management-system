@@ -2,12 +2,7 @@
 
 {{-- Department Name --}}
 <div>
-    <label
-        for="department_name"
-        class="mb-2 block text-sm font-medium text-text-main"
-    >
-        Department Name
-    </label>
+    <x-input-label for="department_name"> Department Name </x-input-label>
 
     <x-text-input
         type="text"
@@ -15,7 +10,7 @@
         name="department_name"
         value="{{ old('department_name', $department?->department_name) }}"
         placeholder="e.g. Human Resources"
-        class="w-xl"
+        class="w-full"
     />
 
     @error ("department_name")
@@ -25,12 +20,7 @@
 
 {{-- Description --}}
 <div>
-    <label
-        for="description"
-        class="mb-2 block text-sm font-medium text-text-main"
-    >
-        Description
-    </label>
+    <x-input-label for="description"> Description </x-input-label>
 
     <x-textarea-input
         id="description"
@@ -52,6 +42,7 @@
 
 {{-- Status --}}
 <div>
+    <x-input-label for="is_active"> Status </x-input-label>
     <div class="flex items-center gap-3">
         <x-toggle
             id="is_active"

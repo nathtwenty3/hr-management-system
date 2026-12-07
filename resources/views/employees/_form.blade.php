@@ -1,142 +1,173 @@
 @php
     $employee = $employee ?? null;
+    $currentPicture = isset($employee) ? $employee->profile_picture : null;
 @endphp
 
-{{-- Personal Information --}}
-<div class="space-y-4">
-    <div class="border-b border-gray-200 pb-2">
-        <h3 class="font-semibold text-gray-800">Personal Information</h3>
+<div class="grid grid-cols-12">
+    <div class="col-span-6 space-y-3">
+        <x-input-label for="profile_picture">
+            Upload employee profile picture
+        </x-input-label>
 
-        <p class="text-sm text-gray-500">Basic employee information.</p>
+        <div>
+            <img
+                id="preview"
+                src="{{ $currentPicture ? Storage::url($currentPicture) : '#' }}"
+                data-original-src="{{ $currentPicture ? Storage::url($currentPicture) : '' }}"
+                alt="Profile Picture"
+                class="border-border h-32 w-32 rounded-full border object-cover {{ $currentPicture ? '' : 'hidden' }}"
+            />
+            @if (!$currentPicture)
+                <div
+                    id="placeholder"
+                    class="bg-bg-alt border-border flex h-32 w-32 items-center justify-center rounded-full border-2 border-dashed"
+                >
+                    <x-lucide-image
+                        name="user"
+                        class="text-text-muted h-8 w-8"
+                    />
+                </div>
+            @endif
+        </div>
+
+        <div class="mb-2 flex items-center gap-2">
+            <label
+                for="profile_picture"
+                class="border-border hover:bg-bg-alt items-center rounded border px-3 py-1.5 text-sm font-medium text-gray-700"
+            >
+                Upload Photo
+            </label>
+            <input
+                id="profile_picture"
+                name="profile_picture"
+                type="file"
+                accept=".jpg,.jpeg,.png,.webp"
+                onchange="previewImage(event)"
+                class="hidden"
+            />
+            <button
+                id="cancel_profile_picture"
+                type="button"
+                onclick="cancelProfilePicture()"
+                class="border-border hidden rounded border px-3 py-1.5 text-sm font-medium text-red-500 hover:bg-red-50"
+            >
+                Remove
+            </button>
+        </div>
+
+        <p class="text-text-muted text-xs">JPG, PNG, WEBP. Maximum size: 2MB.</p>
+
+        <x-input-error :messages="$errors->get('profile_picture')" />
     </div>
 
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {{-- Employee Code --}}
-        <div>
-            <label
-                for="employee_code"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                Employee Code
-            </label>
+    {{-- <hr class="my-6 border-slate-200" /> --}}
 
-            <x-text-input
-                id="employee_code"
-                name="employee_code"
-                :disabled="true"
-                value="{{ old('employee_code', $employee?->employee_code) }}"
-                placeholder="Auto-generated"
-                class="w-xs"
-            />
-
-            @error ("employee_code")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
+    <div class="col-span-6 space-y-4">
+        <div class="border-b border-gray-200 pb-2">
+            <h3 class="font-semibold text-gray-800">Personal Information</h3>
+            <p class="text-sm text-gray-500">Basic employee information.</p>
         </div>
 
-        {{-- Gender --}}
-        <div class="w-xs">
-            <label
-                for="gender"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                Gender
-            </label>
-
-            <x-select id="gender" name="gender" class="w-full">
-                <option value="">Select Gender</option>
-
-                <option
-                    value="male"
-                    @selected (old("gender", $employee?->gender) === "male")
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+                <label
+                    for="first_name"
+                    class="mb-2 block text-sm font-medium text-gray-700"
                 >
-                    Male
-                </option>
+                    First Name <span class="text-red-500">*</span>
+                </label>
 
-                <option
-                    value="female"
-                    @selected (old("gender", $employee?->gender) === "female")
+                <x-text-input
+                    id="first_name"
+                    name="first_name"
+                    value="{{ old('first_name', $employee?->first_name) }}"
+                    placeholder="Enter first name"
+                    class="w-full"
+                />
+
+                @error ("first_name")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label
+                    for="last_name"
+                    class="mb-2 block text-sm font-medium text-gray-700"
                 >
-                    Female
-                </option>
+                    Last Name <span class="text-red-500">*</span>
+                </label>
 
-                <option
-                    value="other"
-                    @selected (old("gender", $employee?->gender) === "other")
+                <x-text-input
+                    id="last_name"
+                    name="last_name"
+                    value="{{ old('last_name', $employee?->last_name) }}"
+                    placeholder="Enter last name"
+                    class="w-full"
+                />
+
+                @error ("last_name")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label
+                    for="date_of_birth"
+                    class="mb-2 block text-sm font-medium text-gray-700"
                 >
-                    Other
-                </option>
-            </x-select>
+                    Date of Birth
+                </label>
 
-            @error ("gender")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-        </div>
+                <x-date-picker
+                    id="date_of_birth"
+                    name="date_of_birth"
+                    format="MM-DD-YYYY"
+                    value="{{ old('date_of_birth', $employee?->date_of_birth?->format('Y-m-d')) }}"
+                    class="w-full"
+                />
 
-        {{-- First Name --}}
-        <div>
-            <label
-                for="first_name"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                First Name <span class="text-red-500">*</span>
-            </label>
+                @error ("date_of_birth")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+            <div>
+                <label
+                    for="gender"
+                    class="mb-2 block text-sm font-medium text-gray-700"
+                >
+                    Gender
+                </label>
 
-            <x-text-input
-                id="first_name"
-                name="first_name"
-                value="{{ old('first_name', $employee?->first_name) }}"
-                placeholder="Enter first name"
-                class="w-full"
-            />
+                <x-select id="gender" name="gender" class="w-full">
+                    <option value="">Select Gender</option>
 
-            @error ("first_name")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-        </div>
+                    <option
+                        value="male"
+                        @selected (old("gender", $employee?->gender) === "male")
+                    >
+                        Male
+                    </option>
 
-        {{-- Last Name --}}
-        <div>
-            <label
-                for="last_name"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                Last Name <span class="text-red-500">*</span>
-            </label>
+                    <option
+                        value="female"
+                        @selected (old("gender", $employee?->gender) === "female")
+                    >
+                        Female
+                    </option>
 
-            <x-text-input
-                id="last_name"
-                name="last_name"
-                value="{{ old('last_name', $employee?->last_name) }}"
-                placeholder="Enter last name"
-                class="w-full"
-            />
+                    <option
+                        value="other"
+                        @selected (old("gender", $employee?->gender) === "other")
+                    >
+                        Other
+                    </option>
+                </x-select>
 
-            @error ("last_name")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-        </div>
-
-        {{-- Date of Birth --}}
-        <div>
-            <label
-                for="date_of_birth"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                Date of Birth
-            </label>
-
-            <x-text-input
-                type="date"
-                id="date_of_birth"
-                name="date_of_birth"
-                value="{{ old('date_of_birth', $employee?->date_of_birth?->format('Y-m-d')) }}"
-                class="w-full"
-            />
-
-            @error ("date_of_birth")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
+                @error ("gender")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
         </div>
     </div>
 </div>
@@ -150,7 +181,6 @@
     </div>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {{-- Phone --}}
         <div>
             <label
                 for="phone_number"
@@ -172,7 +202,6 @@
             @enderror
         </div>
 
-        {{-- Email --}}
         <div>
             <label
                 for="email"
@@ -195,7 +224,6 @@
             @enderror
         </div>
 
-        {{-- Address --}}
         <div class="sm:col-span-2">
             <label
                 for="address"
@@ -225,7 +253,6 @@
     </div>
 </div>
 
-{{-- Employment Information --}}
 <div class="mt-8 space-y-4">
     <div class="border-b border-gray-200 pb-2">
         <h3 class="font-semibold text-gray-800">Employment Information</h3>
@@ -234,7 +261,6 @@
     </div>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {{-- Hire Date --}}
         <div>
             <label
                 for="hire_date"
@@ -256,7 +282,6 @@
             @enderror
         </div>
 
-        {{-- Department --}}
         <div>
             <label
                 for="department_id"
@@ -284,7 +309,6 @@
             @enderror
         </div>
 
-        {{-- Position --}}
         <div>
             <label
                 for="position_id"
@@ -313,7 +337,6 @@
         </div>
     </div>
 
-    {{-- Status --}}
     <div class="flex items-center gap-3 pt-2">
         <x-toggle
             id="status"
@@ -325,3 +348,45 @@
         </x-toggle>
     </div>
 </div>
+
+<script>
+    function previewImage(event) {
+        const input = event.target;
+        const preview = document.getElementById("preview");
+        const placeholder = document.getElementById("placeholder");
+        const cancelButton = document.getElementById("cancel_profile_picture");
+
+        if (input.files && input.files[0]) {
+            preview.src = URL.createObjectURL(input.files[0]);
+            preview.classList.remove("hidden");
+            cancelButton.classList.remove("hidden");
+
+            if (placeholder) {
+                placeholder.classList.add("hidden");
+            }
+
+            preview.onload = function () {
+                URL.revokeObjectURL(preview.src);
+            };
+        }
+    }
+
+    function cancelProfilePicture() {
+        const input = document.getElementById("profile_picture");
+        const preview = document.getElementById("preview");
+        const placeholder = document.getElementById("placeholder");
+        const cancelButton = document.getElementById("cancel_profile_picture");
+
+        input.value = "";
+        cancelButton.classList.add("hidden");
+
+        if (preview.dataset.originalSrc) {
+            preview.src = preview.dataset.originalSrc;
+            preview.classList.remove("hidden");
+        } else {
+            preview.src = "#";
+            preview.classList.add("hidden");
+            placeholder?.classList.remove("hidden");
+        }
+    }
+</script>

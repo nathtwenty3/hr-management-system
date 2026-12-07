@@ -16,7 +16,7 @@
     class="group inline-block w-full"
     ><a
         href="{{ route($route) }}"
-        class="flex gap-3 px-3 items-center rounded h-9 text-sm transition overflow-hidden
+        class="flex gap-3 px-3 items-center rounded h-9 font-medium text-sm transition overflow-hidden
                 {{ $active
                     ? 'bg-bg-alt text-text-main'
                     : 'hover:bg-bg-alt text-text-muted '
@@ -38,8 +38,6 @@
         >
     </a>
 </x-tooltip>
-
-
 
 {{-- <div class="group relative inline-block w-full">
     <a

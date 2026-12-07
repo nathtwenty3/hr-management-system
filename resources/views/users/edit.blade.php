@@ -1,8 +1,16 @@
 <x-app-layout>
-    <div class="mx-auto max-w-5xl py-6">
-        <div class="border-border rounded border bg-white p-6 shadow-sm">
+    <div class="mx-auto max-w-5xl">
+        <a
+            href="{{ route('users.index')}}"
+            class="text-text-muted hover:text-text-main mb-3 flex h-8 max-w-fit items-center pr-3 text-sm font-medium"
+        >
+            <x-lucide-arrow-left class="mr-2 h-4 w-4" />
+            Back
+        </a>
+        <div class="border-border bg-bg rounded border p-6 shadow-sm">
             <div class="mb-6">
-                <h2 class="text-lg font-semibold text-gray-800">Edit User</h2>
+                <h2 class="text-text-main text-lg font-semibold">Edit User</h2>
+                <p class="mt-1 text-sm text-gray-500">Edit the user details below.</p>
             </div>
 
             <form

@@ -1,4 +1,4 @@
-@props ([
+{{-- @props ([
     "align" => "right",
     "width" => "48",
     "contentClasses" => "py-1 bg-white"
@@ -38,98 +38,111 @@
             {{ $content }}
         </div>
     </div>
-</div>
+</div> --}}
 
-{{-- @props ([
+@props ([
     "align" => "right",
     "width" => "48",
     "contentClasses" => "py-1 bg-white",
+    "teleport" => false,
 ])
 
 @php
-    $widthClass = match ((string) $width) {
+    $alignmentClasses = match ($align) {
+        "left" => "ltr:origin-top-left rtl:origin-top-right start-0",
+        "top" => "origin-top",
+        default => "ltr:origin-top-right rtl:origin-top-left end-0",
+    };
+
+    $width = match ($width) {
         "48" => "w-48",
-        "56" => "w-56",
-        "64" => "w-64",
-        default => (string) $width,
+        default => $width,
     };
 @endphp
 
 <div
     x-data="{
         open: false,
-        style: '',
-        toggle() {
+        menuStyle: '',
+
+        toggle(trigger) {
             this.open = !this.open;
-            if (this.open) {
-                this.$nextTick(() =>
-                    requestAnimationFrame(() => this.position()),
-                );
-            }
-        },
-        position() {
+
             if (!this.open) return;
 
-            const trigger = this.$refs.trigger.getBoundingClientRect();
-            const menu = this.$refs.dropdown;
-            const margin = 8;
-            const gap = 8;
-            const width = menu.offsetWidth;
-            const height = menu.offsetHeight;
-            const maxLeft = window.innerWidth - width - margin;
-            let left =
-                this.$el.dataset.align === 'left'
-                    ? trigger.left
-                    : trigger.right - width;
-            let top = trigger.bottom + gap;
+            this.$nextTick(() => {
+                const rect = trigger.getBoundingClientRect();
+                const menu = this.$refs.menu;
 
-            left = Math.max(margin, Math.min(left, maxLeft));
+                const menuHeight = menu.offsetHeight;
+                const menuWidth = menu.offsetWidth;
+                const gap = 8;
 
-            if (
-                top + height > window.innerHeight - margin &&
-                trigger.top - height - gap >= margin
-            ) {
-                top = trigger.top - height - gap;
-            }
+                const openUp =
+                    rect.bottom + menuHeight + gap > window.innerHeight &&
+                    rect.top > menuHeight + gap;
 
-            top = Math.max(
-                margin,
-                Math.min(top, window.innerHeight - height - margin),
-            );
-            this.style = `position: fixed; top: ${top}px; left: ${left}px;`;
-        },
-        close() {
-            this.open = false;
-            this.style = '';
-        },
+                const top = openUp
+                    ? rect.top - menuHeight - gap
+                    : rect.bottom + gap;
+
+                let left = '{{ $align }}' === 'left'
+                    ? rect.left
+                    : rect.right - menuWidth;
+
+                left = Math.max(
+                    8,
+                    Math.min(left, window.innerWidth - menuWidth - 8)
+                );
+
+                this.menuStyle = `
+                    position: fixed;
+                    top: ${top}px;
+                    left: ${left}px;
+                    z-index: 9999;
+                `;
+            });
+        }
     }"
-    @keydown.escape.window="
-        close();
-        $refs.trigger.querySelector('button, a, [tabindex]')?.focus();
-    "
-    @resize.window="position()"
-    @scroll.window="close()"
-    @click.outside="close()"
-    data-align="{{ $align }}"
-    {{ $attributes->merge(["class" => "relative"]) }}
+    class="relative"
+    @keydown.escape.window="open = false"
+    @resize.window="open = false"
+    @scroll.window="open = false"
 >
-    <div x-ref="trigger" @click.stop="toggle()">
-        {{ $trigger }}
-    </div>
+    <div @click="toggle($el.firstElementChild)">{{ $trigger }}</div>
 
-    <div
-        x-ref="dropdown"
-        x-cloak
-        x-show="open"
-        x-transition
-        :style="style"
-        class="z-50 {{ $widthClass }} max-w-[calc(100vw-1rem)] rounded-md shadow-lg"
-        style="display: none"
-    >
+    @if ($teleport)
+        <template x-teleport="body">
+            <div
+                x-ref="menu"
+                x-show="open"
+                x-cloak
+                x-transition
+                @click.outside="open = false"
+                :style="menuStyle"
+                class="{{ $width }} rounded-md shadow-lg"
+                style="display: none"
+            >
+                <div
+                    class="rounded border border-border p-2 space-y-1 {{ $contentClasses }}"
+                >
+                    {{ $content }}
+                </div>
+            </div>
+        </template>
+    @else
         <div
-            class="max-h-[calc(100vh-1rem)] overflow-y-auto rounded border border-border bg-white p-2 {{ $contentClasses }}"
+            x-show="open"
+            x-cloak
+            x-transition
+            class="absolute z-50 mt-2 {{ $width }} rounded-md shadow-lg {{ $alignmentClasses }}"
+            style="display: none"
         >
-            {{ $content }}
+            <div
+                class="rounded border border-border p-2 space-y-1 {{ $contentClasses }}"
+            >
+                {{ $content }}
+            </div>
         </div>
-    </div>
-</div> --}}
+    @endif
+</div>

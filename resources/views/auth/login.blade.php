@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="w-full max-w-md">
         <div
-            class="border-border bg-bg/90 flex flex-col justify-center rounded-md border p-8 shadow-lg"
+            class="border-border bg-bg/90 flex flex-col justify-center rounded-md border p-8 shadow-lg backdrop-blur-sm"
             x-data="{ loading: false }"
         >
             <div class="mb-6">
@@ -24,11 +24,17 @@
                 }}</p>
             </div>
 
-            {{-- @if ($errors->has('auth_failed'))
-                <div class="mb-4 rounded-md bg-red-50 p-4 border border-red-200">
+            {{-- @if ($errors->has("auth_failed"))
+                <div
+                    class="mb-4 rounded-md border border-red-200 bg-red-50 p-4"
+                >
                     <div class="flex">
                         <div class="text-sm font-medium text-red-800">
-                            {{ $errors->first('auth_failed') }}
+                            {{
+                                $errors->first(
+                                    "auth_failed",
+                                )
+                            }}
                         </div>
                     </div>
                 </div>
