@@ -9,6 +9,28 @@
     display: none !important;
 }
 
+.flatpickr-calendar {
+    border-radius: 0.25rem !important;
+    border-color: (var(--color-border));
+}
+.flatpickr-day.selected {
+    background: (var(--color-primary));
+    border-color: (var(--color-border)) !important;
+    border-radius: 0.25rem !important;
+}
+.flatpickr-day:hover {
+    border-radius: 0.25rem !important;
+}
+.flatpickr-day {
+    border-radius: 0.25rem !important;
+}
+
+.flatpickr-months .flatpickr-prev-month,
+.flatpickr-months .flatpickr-next-month {
+    padding: 2px;
+    background-color: var(--color-bg-alt);
+}
+
 /* Thin scrollbars */
 /* * {
     scrollbar-width: thin;
@@ -35,8 +57,6 @@ th {
 /* tr:hover td {
     background-color: var(--color-bg-alt);
 } */
-
-
 
 @theme {
     /* Fonts style */

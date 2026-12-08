@@ -219,13 +219,13 @@
                                 <td class="px-6 py-2">
                                     @if ($employee->status)
                                         <span
-                                            class="rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-600"
+                                            class="rounded bg-green-100 px-2.5 py-1 text-xs font-medium text-green-600"
                                         >
                                             Active
                                         </span>
                                     @else
                                         <span
-                                            class="rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-600"
+                                            class="rounded bg-red-100 px-2.5 py-1 text-xs font-medium text-red-600"
                                         >
                                             Inactive
                                         </span>

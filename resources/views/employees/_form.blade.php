@@ -3,10 +3,11 @@
     $currentPicture = isset($employee) ? $employee->profile_picture : null;
 @endphp
 
-<div class="grid grid-cols-12">
+<div class="grid grid-cols-12 gap-3">
+    {{-- Profile Picture --}}
     <div class="col-span-6 space-y-3">
         <x-input-label for="profile_picture">
-            Upload employee profile picture
+            Upload employee picture
         </x-input-label>
 
         <div>
@@ -33,7 +34,7 @@
         <div class="mb-2 flex items-center gap-2">
             <label
                 for="profile_picture"
-                class="border-border hover:bg-bg-alt items-center rounded border px-3 py-1.5 text-sm font-medium text-gray-700"
+                class="border-border hover:bg-bg-alt items-center rounded border px-5 py-1.5 text-sm font-medium text-gray-700"
             >
                 Upload Photo
             </label>
@@ -62,6 +63,7 @@
 
     {{-- <hr class="my-6 border-slate-200" /> --}}
 
+    {{-- Personal Information --}}
     <div class="col-span-6 space-y-4">
         <div class="border-b border-gray-200 pb-2">
             <h3 class="font-semibold text-gray-800">Personal Information</h3>
@@ -119,13 +121,21 @@
                     Date of Birth
                 </label>
 
-                <x-date-picker
-                    id="date_of_birth"
-                    name="date_of_birth"
-                    format="MM-DD-YYYY"
-                    value="{{ old('date_of_birth', $employee?->date_of_birth?->format('Y-m-d')) }}"
-                    class="w-full"
-                />
+                <div class="relative">
+                    <x-text-input
+                        type="date"
+                        id="date_of_birth"
+                        name="date_of_birth"
+                        value="{{ old('date_of_birth', $employee?->date_of_birth?->format('Y-m-d')) }}"
+                        class="datepicker w-full"
+                        placeholder="DD-MM-YYYY"
+                    />
+                    <div
+                        class="pointer-events-none absolute inset-y-0 right-0 flex items-center pe-3"
+                    >
+                        <x-lucide-calendar class="text-text-muted h-4 w-4" />
+                    </div>
+                </div>
 
                 @error ("date_of_birth")
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -141,21 +151,18 @@
 
                 <x-select id="gender" name="gender" class="w-full">
                     <option value="">Select Gender</option>
-
                     <option
                         value="male"
                         @selected (old("gender", $employee?->gender) === "male")
                     >
                         Male
                     </option>
-
                     <option
                         value="female"
                         @selected (old("gender", $employee?->gender) === "female")
                     >
                         Female
                     </option>
-
                     <option
                         value="other"
                         @selected (old("gender", $employee?->gender) === "other")
@@ -170,182 +177,215 @@
             </div>
         </div>
     </div>
-</div>
 
-{{-- Contact Information --}}
-<div class="mt-8 space-y-4">
-    <div class="border-b border-gray-200 pb-2">
-        <h3 class="font-semibold text-gray-800">Contact Information</h3>
+    <div class="col-span-6 mt-8 space-y-4">
+        <div class="border-b border-gray-200 pb-2">
+            <h3 class="font-semibold text-gray-800">Employment Information</h3>
 
-        <p class="text-sm text-gray-500">Employee contact details.</p>
-    </div>
+            <p class="text-sm text-gray-500">Department, position and employment details.</p>
+        </div>
 
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+                <label
+                    for="department_id"
+                    class="mb-2 block text-sm font-medium text-gray-700"
+                >
+                    Department <span class="text-red-500">*</span>
+                </label>
+
+                <x-select
+                    id="department_id"
+                    name="department_id"
+                    class="w-full"
+                >
+                    <option value="">Select Department</option>
+
+                    @foreach ($departments as $department)
+                        <option
+                            value="{{ $department->id }}"
+                            @selected ((string) old("department_id", $employee?->department_id) ===
+                                    (string) $department->id)
+                        >
+                            {{ $department->department_name }}
+                        </option>
+                    @endforeach
+                </x-select>
+
+                @error ("department_id")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label
+                    for="position_id"
+                    class="mb-2 block text-sm font-medium text-gray-700"
+                >
+                    Position <span class="text-red-500">*</span>
+                </label>
+
+                <x-select id="position_id" name="position_id" class="w-full">
+                    <option value="">Select Position</option>
+
+                    @foreach ($positions as $position)
+                        <option
+                            value="{{ $position->id }}"
+                            @selected ((string) old("position_id", $employee?->position_id) ===
+                                    (string) $position->id)
+                        >
+                            {{ $position->position_name }}
+                        </option>
+                    @endforeach
+                </x-select>
+
+                @error ("position_id")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label
+                    for="hire_date"
+                    class="mb-2 block text-sm font-medium text-gray-700"
+                >
+                    Hire Date <span class="text-red-500">*</span>
+                </label>
+
+                <div class="relative">
+                    <x-text-input
+                        type="date"
+                        id="hire_date"
+                        name="hire_date"
+                        value="{{ old('hire_date', $employee?->hire_date?->format('Y-m-d')) }}"
+                        class="datepicker w-full"
+                        placeholder="DD-MM-YYYY"
+                    />
+                    <div
+                        class="pointer-events-none absolute inset-y-0 right-0 flex items-center pe-3"
+                    >
+                        <x-lucide-calendar class="text-text-muted h-4 w-4" />
+                    </div>
+                </div>
+
+                @error ("hire_date")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+        </div>
+
         <div>
             <label
                 for="phone_number"
                 class="mb-2 block text-sm font-medium text-gray-700"
             >
-                Phone Number
+                Status
             </label>
-
-            <x-text-input
-                id="phone_number"
-                name="phone_number"
-                value="{{ old('phone_number', $employee?->phone_number) }}"
-                placeholder="Enter phone number"
-                class="w-full"
-            />
-
-            @error ("phone_number")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-        </div>
-
-        <div>
-            <label
-                for="email"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                Email
-            </label>
-
-            <x-text-input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email', $employee?->email) }}"
-                placeholder="Enter email address"
-                class="w-full"
-            />
-
-            @error ("email")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-        </div>
-
-        <div class="sm:col-span-2">
-            <label
-                for="address"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                Address
-            </label>
-
-            <x-textarea-input
-                id="address"
-                name="address"
-                rows="3"
-                placeholder="Enter employee address"
-                class="w-full"
-                >{{
-                    old(
-                        "address",
-                        $employee?->address,
-                    )
-                }}</x-textarea-input
-            >
-
-            @error ("address")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
+            <div class="flex items-center gap-3">
+                <x-toggle
+                    id="status"
+                    name="status"
+                    value="1"
+                    :checked="old('status', $employee?->status ?? true)"
+                >
+                    Active Employee
+                </x-toggle>
+            </div>
         </div>
     </div>
-</div>
 
-<div class="mt-8 space-y-4">
-    <div class="border-b border-gray-200 pb-2">
-        <h3 class="font-semibold text-gray-800">Employment Information</h3>
+    {{-- Contact Information --}}
+    <div class="col-span-6 mt-8 space-y-4">
+        <div class="border-b border-gray-200 pb-2">
+            <h3 class="font-semibold text-gray-800">Contact Information</h3>
 
-        <p class="text-sm text-gray-500">Department, position and employment details.</p>
-    </div>
-
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
-            <label
-                for="hire_date"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                Hire Date <span class="text-red-500">*</span>
-            </label>
-
-            <x-text-input
-                type="date"
-                id="hire_date"
-                name="hire_date"
-                value="{{ old('hire_date', $employee?->hire_date?->format('Y-m-d')) }}"
-                class="w-full"
-            />
-
-            @error ("hire_date")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
+            <p class="text-sm text-gray-500">Employee contact details.</p>
         </div>
 
-        <div>
-            <label
-                for="department_id"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                Department <span class="text-red-500">*</span>
-            </label>
-
-            <x-select id="department_id" name="department_id" class="w-full">
-                <option value="">Select Department</option>
-
-                @foreach ($departments as $department)
-                    <option
-                        value="{{ $department->id }}"
-                        @selected ((string) old("department_id", $employee?->department_id) ===
-                                (string) $department->id)
+        <div class="grid grid-cols-1 gap-5">
+            <div>
+                <label
+                    for="phone_number"
+                    class="mb-2 block text-sm font-medium text-gray-700"
+                >
+                    Phone Number
+                </label>
+                <div class="relative">
+                    <div
+                        class="absolute inset-y-0 left-0 flex items-center pl-3"
                     >
-                        {{ $department->department_name }}
-                    </option>
-                @endforeach
-            </x-select>
+                        <x-lucide-phone class="text-text-muted h-4 w-4" />
+                    </div>
+                    <x-text-input
+                        id="phone_number"
+                        name="phone_number"
+                        value="{{ old('phone_number', $employee?->phone_number) }}"
+                        placeholder="Enter phone number"
+                        class="w-full pr-10 pl-10"
+                    />
+                </div>
 
-            @error ("department_id")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
-        </div>
+                @error ("phone_number")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
 
-        <div>
-            <label
-                for="position_id"
-                class="mb-2 block text-sm font-medium text-gray-700"
-            >
-                Position <span class="text-red-500">*</span>
-            </label>
+            <div>
+                <label
+                    for="email"
+                    class="mb-2 block text-sm font-medium text-gray-700"
+                >
+                    Email
+                </label>
 
-            <x-select id="position_id" name="position_id" class="w-full">
-                <option value="">Select Position</option>
-
-                @foreach ($positions as $position)
-                    <option
-                        value="{{ $position->id }}"
-                        @selected ((string) old("position_id", $employee?->position_id) ===
-                                (string) $position->id)
+                <div class="relative">
+                    <div
+                        class="absolute inset-y-0 left-0 flex items-center pl-3"
                     >
-                        {{ $position->position_name }}
-                    </option>
-                @endforeach
-            </x-select>
+                        <x-lucide-mail class="text-text-muted h-4 w-4" />
+                    </div>
+                    <x-text-input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email', $employee?->email) }}"
+                        placeholder="Enter email address"
+                        class="w-full pr-10 pl-10"
+                    />
+                </div>
 
-            @error ("position_id")
-                <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
-            @enderror
+                @error ("email")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <div>
+                <label
+                    for="address"
+                    class="mb-2 block text-sm font-medium text-gray-700"
+                >
+                    Address
+                </label>
+
+                <x-textarea-input
+                    id="address"
+                    name="address"
+                    rows="3"
+                    placeholder="Enter employee address"
+                    class="w-full"
+                    >{{
+                        old(
+                            "address",
+                            $employee?->address,
+                        )
+                    }}</x-textarea-input
+                >
+
+                @error ("address")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
+            </div>
         </div>
-    </div>
-
-    <div class="flex items-center gap-3 pt-2">
-        <x-toggle
-            id="status"
-            name="status"
-            value="1"
-            :checked="old('status', $employee?->status ?? true)"
-        >
-            Active Employee
-        </x-toggle>
     </div>
 </div>
 

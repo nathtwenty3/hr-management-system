@@ -14,6 +14,11 @@
 
     <!-- Scripts -->
     @vite (["resources/css/app.css", "resources/js/app.js"])
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+    />
 </head>
 <body class="font-sans antialiased">
     <div
@@ -39,10 +44,7 @@
             :class="sidebarOpen ? 'lg:pl-64' : 'lg:pl-16'"
         >
             @include ("layouts.navbar")
-            <main class="p-4 sm:p-6 lg:p-4">
-                {{-- <x-breadcrumb /> --}}
-                {{ $slot }}
-            </main>
+            <main class="p-4 sm:p-6 lg:p-4">{{ $slot }}</main>
         </div>
     </div>
 
@@ -59,5 +61,7 @@
             }
         });
     </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 </body>
 </html>

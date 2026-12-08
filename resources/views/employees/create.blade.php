@@ -8,7 +8,7 @@
             Back
         </a>
         <div class="border-border bg-bg rounded border p-6 shadow-sm">
-            <div class="mb-6">
+            <div class="mb-6 border-b border-border pb-6">
                 <h2 class="text-text-main text-lg font-semibold">
                     Add new employee
                 </h2>
