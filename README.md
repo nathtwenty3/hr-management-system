@@ -35,8 +35,13 @@ DB_DATABASE=hr_system
 DB_USERNAME=root
 DB_PASSWORD=
 ```
+### 4. Link Storage Directory
+Create the symbolic link so uploaded files and public assets are accessible:
+```bash
+php artisan storage:link
+```
 
-### Run Migrations and Seeders
+### 5. Run Migrations and Seeders
 
 Create the database tables and populate them with initial/dummy data:
 
