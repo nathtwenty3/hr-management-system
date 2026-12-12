@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="mx-auto max-w-7xl">
+    <div class="max-w-8xl mx-auto">
         <a
             href="{{ route('employees.index')}}"
             class="text-text-muted hover:text-text-main mb-3 flex h-8 max-w-fit items-center pr-3 text-sm font-medium"
@@ -7,9 +7,9 @@
             <x-lucide-arrow-left class="mr-2 h-4 w-4" />
             Back
         </a>
-        <div class="border-border rounded border bg-bg p-6 shadow-sm">
+        <div class="border-border bg-bg rounded border p-6 shadow-sm">
             <div class="mb-6">
-                <h2 class="text-lg font-semibold text-text-main">
+                <h2 class="text-text-main text-lg font-semibold">
                     Edit employee
                 </h2>
             </div>

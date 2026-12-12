@@ -24,7 +24,6 @@
             x-cloak
             class="border-border overflow-hidden rounded border bg-white shadow-xs"
         >
-            {{-- Search and Filter --}}
             <div class="flex justify-between">
                 <div
                     class="flex flex-col gap-3 px-3 py-4 sm:flex-row sm:items-center sm:justify-between"
@@ -218,7 +217,6 @@
                 </table>
             </div>
 
-            {{-- Pagination --}}
             <x-pagination :paginator="$permissions" />
         </div>
     </div>

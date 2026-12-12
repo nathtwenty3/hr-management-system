@@ -45,7 +45,7 @@ return [
         'children' => [
             [
                 'label' => 'Role',
-                'icon' => 'user-shield',
+                'icon' => 'tag',
                 'permission' => 'view.roles',
                 'route' => 'roles.index',
                 'activeRoute' => 'roles.*',

@@ -3,7 +3,8 @@
 @props ([
     "disabled" => false,
     "options" => [],
-    "selected" => null
+    "selected" => null,
+    "placeholder" => null,
 ])
 
 <div class="relative">
@@ -12,10 +13,13 @@
         {{
             $attributes->merge([
                 "class" =>
-                    "rounded block border-gray-300 px-4 py-1.5 text-sm ring-1 ring-gray-400 outline-none pr-10 appearance-none",
+                    "rounded block border-gray-300 px-4 py-1.5 text-sm ring-1 ring-gray-400 outline-none focus:ring-primary pr-10 appearance-none",
             ])
         }}
     >
+        @if ($placeholder)
+            <option value="">{{ $placeholder }}</option>
+        @endif
         @if (empty($options) && $slot->isNotEmpty())
             {{ $slot }}
         @else

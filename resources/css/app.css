@@ -60,7 +60,6 @@ th {
 
 @theme {
     /* Fonts style */
-    /* --font-sans: "Inter", sans-serif; */
     --font-sans: "Inter";
     /* --font-sans: "Outfit"; */
 
@@ -76,8 +75,11 @@ th {
     --color-bg: theme(colors.white);
     --color-bg-alt: theme(colors.gray.100);
 
+    /* --color-bg: theme(colors.neutral.900);
+    --color-bg-alt: theme(colors.neutral.800); */
+
     /* Text */
-    --color-text-main: theme(colors.gray.900);
+    --color-text-main: theme(colors.gray.700);
     --color-text-muted: theme(colors.gray.500);
 
     /* Status / Feedback */

@@ -135,6 +135,7 @@
             x-show="open"
             x-cloak
             x-transition
+            @click.outside="open = false"
             class="absolute z-50 mt-2 {{ $width }} rounded-md shadow-lg {{ $alignmentClasses }}"
             style="display: none"
         >

@@ -1,5 +1,5 @@
 <x-app-layout>
-    <div class="mx-auto max-w-7xl">
+    <div class="mx-auto max-w-8xl">
         <a
             href="{{ route('employees.index')}}"
             class="text-text-muted hover:text-text-main mb-3 flex h-8 max-w-fit items-center pr-3 text-sm font-medium"

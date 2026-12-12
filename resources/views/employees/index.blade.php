@@ -1,3 +1,12 @@
+@php
+    $badgeColors = [
+        "active" => "bg-green-100 text-green-600",
+        "on_leave" => "bg-yellow-100 text-yellow-600",
+        "resigned" => "bg-gray-100 text-gray-600",
+        "terminated" => "bg-red-100 text-red-600",
+    ];
+@endphp
+
 <x-app-layout>
     <div class="space-y-4">
         {{-- Header --}}
@@ -29,21 +38,6 @@
                 <div
                     class="flex flex-col gap-3 px-3 py-4 sm:flex-row sm:items-center sm:justify-between"
                 >
-                    @if (request("sort"))
-                        <input
-                            type="hidden"
-                            name="sort"
-                            value="{{ request('sort') }}"
-                        />
-                    @endif
-                    @if (request("direction"))
-                        <input
-                            type="hidden"
-                            name="direction"
-                            value="{{ request('direction') }}"
-                        />
-                    @endif
-
                     <form
                         method="GET"
                         action="{{ url()->current() }}"
@@ -104,6 +98,89 @@
                             />
                         </div>
                     </form>
+
+                    <form
+                        method="GET"
+                        action="{{ url()->current() }}"
+                        x-on:submit="loading = true"
+                        class="flex flex-wrap items-center gap-2"
+                    >
+                        {{-- រក្សា search + per_page --}}
+                        @if (request()->filled("search"))
+                            <input
+                                type="hidden"
+                                name="search"
+                                value="{{ request('search') }}"
+                            />
+                        @endif
+                        @if (request()->filled("per_page"))
+                            <input
+                                type="hidden"
+                                name="per_page"
+                                value="{{ request('per_page') }}"
+                            />
+                        @endif
+
+                        {{-- Status --}}
+                        <x-select
+                            name="status"
+                            x-on:change="$el.form.requestSubmit()"
+                        >
+                            <option value="">All Status</option>
+                            @foreach ($statuses as $value => $label)
+                                <option
+                                    value="{{ $value }}"
+                                    @selected (request("status") === $value)
+                                >
+                                    {{ $label }}
+                                </option>
+                            @endforeach
+                        </x-select>
+
+                        {{-- Position --}}
+                        <x-select
+                            name="position_id"
+                            x-on:change="$el.form.requestSubmit()"
+                        >
+                            <option value="">All Positions</option>
+                            @foreach ($positions as $position)
+                                <option
+                                    value="{{ $position->id }}"
+                                    @selected ((int) request("position_id") === $position->id)
+                                >
+                                    {{ $position->position_name }}
+                                </option>
+                            @endforeach
+                        </x-select>
+
+                        {{-- Department (optional) --}}
+                        <x-select
+                            name="department_id"
+                            x-on:change="$el.form.requestSubmit()"
+                        >
+                            <option value="">All Departments</option>
+                            @foreach ($departments as $department)
+                                <option
+                                    value="{{ $department->id }}"
+                                    @selected ((int) request("department_id") === $department->id)
+                                >
+                                    {{ $department->department_name }}
+                                </option>
+                            @endforeach
+                        </x-select>
+
+                        {{-- Clear filters --}}
+                        @if (request()->hasAny([ "status", "position_id", "department_id" ]))
+                            <a
+                                href="{{ route('employees.index') }}"
+                                class="text-text-muted hover:text-text-main flex items-center gap-1 text-sm"
+                                title="Clear filters"
+                            >
+                                <x-lucide-x class="h-4 w-4" />
+                                Clear
+                            </a>
+                        @endif
+                    </form>
                 </div>
 
                 <div class="flex items-center justify-end gap-2 px-3 py-4">
@@ -112,7 +189,7 @@
                             href="{{ route('employees.create') }}"
                             class="bg-primary hover:bg-primary-hover flex h-8 items-center gap-2 rounded px-4 text-sm text-nowrap text-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                         >
-                            <x-lucide-plus class="h-4 w-4" />
+                            <x-lucide-user-plus class="h-4 w-4" />
                             {{
                                 __(
                                     "New Employee",
@@ -130,14 +207,17 @@
                     >
                         <tr>
                             {{-- <th class="px-6">№</th> --}}
-                            <th class="px-6">ID</th>
+                            {{-- <th class="px-6">Employee ID</th> --}}
                             <th class="px-6">Name</th>
+                            <th class="px-6">Gender</th>
                             <th class="px-6">Contact</th>
                             <th class="px-6">Position</th>
                             <th class="px-6">Department</th>
-                            <th class="px-6">Hire Date</th>
+                            <th class="px-6">Join Date</th>
                             <th class="px-6">Status</th>
-                            <th class="px-6 text-right">Action</th>
+                            <th class="sticky right-0 z-10 px-6 text-right">
+                                Action
+                            </th>
                         </tr>
                     </thead>
 
@@ -151,9 +231,9 @@
                                     }}
                                 </td> --}}
 
-                                <td class="px-6 py-2">
+                                {{-- <td class="px-6 py-2">
                                     <div>{{ $employee->employee_code }}</div>
-                                </td>
+                                </td> --}}
 
                                 <td class="px-6 py-2">
                                     <div class="flex items-center gap-2">
@@ -178,8 +258,23 @@
                                             @endif
                                         </div>
 
-                                        {{ $employee->full_name }}
+                                        <div>
+                                            <div>
+                                                {{ $employee->full_name }}
+                                            </div>
+                                            <span class="text-text-muted">
+                                                {{ $employee->employee_code }}
+                                            </span>
+                                        </div>
                                     </div>
+                                </td>
+
+                                <td class="px-6 py-2">
+                                    {{
+                                        ucfirst(
+                                            $employee->gender ?: "-",
+                                        )
+                                    }}
                                 </td>
 
                                 <td class="px-6 py-2">
@@ -217,24 +312,24 @@
                                     }}
                                 </td>
                                 <td class="px-6 py-2">
-                                    @if ($employee->status)
+                                    <span>
                                         <span
-                                            class="rounded bg-green-100 px-2.5 py-1 text-xs font-medium text-green-600"
+                                            class="rounded px-2 py-1 text-xs font-medium {{ $badgeColors[$employee->status] ?? 'bg-gray-100 text-gray-800' }}"
                                         >
-                                            Active
+                                            {{
+                                                ucfirst(
+                                                    str_replace("_", " ", $employee->status),
+                                                )
+                                            }}
                                         </span>
-                                    @else
-                                        <span
-                                            class="rounded bg-red-100 px-2.5 py-1 text-xs font-medium text-red-600"
-                                        >
-                                            Inactive
-                                        </span>
-                                    @endif
+                                    </span>
                                 </td>
 
                                 {{-- Actions --}}
 
-                                <td class="px-6 py-2 text-right">
+                                <td
+                                    class="sticky right-0 z-10 bg-white px-6 py-2 text-right"
+                                >
                                     @canany (["edit.employees", "delete.employees"])
                                         <x-dropdown
                                             align="right"
@@ -254,6 +349,15 @@
                                             </x-slot>
 
                                             <x-slot name="content">
+                                                <x-dropdown-link
+                                                    href="{{ route('employees.show', $employee) }}"
+                                                    class="flex w-full items-center gap-2 px-3 py-2 text-sm"
+                                                >
+                                                    <x-lucide-eye
+                                                        class="h-4 w-4"
+                                                    />
+                                                    View
+                                                </x-dropdown-link>
                                                 @can ("edit.employees")
                                                     <x-dropdown-link
                                                         href="{{ route('employees.edit', $employee) }}"
@@ -267,24 +371,38 @@
                                                 @endcan
 
                                                 @can ("delete.employees")
-                                                    <button
-                                                        type="button"
-                                                        class="flex w-full items-center gap-2 px-3 py-2 text-sm text-red-500 hover:bg-red-50"
-                                                        x-on:click="
+                                                    <x-dropdown-link
+                                                        class="flex w-full items-center px-3 py-2 text-sm text-red-500 hover:bg-red-50"
+                                                    >
+                                                        <button
+                                                            type="button"
+                                                            class="flex w-full items-center gap-2"
+                                                            x-on:click="
                                                             open = false;
                                                             $dispatch('confirm-modal', {
                                                                 name: 'delete-employee',
                                                                 action: '{{ route('employees.destroy', $employee) }}',
                                                                 itemName: @js($employee->full_name)
                                                             });
-                        "
-                                                    >
-                                                        <x-lucide-trash
-                                                            class="h-4 w-4"
-                                                        />
-                                                        Delete
-                                                    </button>
+                                                        "
+                                                        >
+                                                            <x-lucide-trash
+                                                                class="h-4 w-4"
+                                                            />
+                                                            Delete
+                                                        </button>
+                                                    </x-dropdown-link>
                                                 @endcan
+
+                                                <x-dropdown-link
+                                                    href="{{ route('employees.documents.index', $employee) }}"
+                                                    class="flex w-full items-center gap-2 px-3 py-2 text-sm"
+                                                >
+                                                    <x-lucide-file-text
+                                                        class="h-4 w-4"
+                                                    />
+                                                    Documents
+                                                </x-dropdown-link>
                                             </x-slot>
                                         </x-dropdown>
                                     @endcanany

@@ -149,7 +149,7 @@
                     Gender
                 </label>
 
-                <x-select id="gender" name="gender" class="w-full">
+                {{-- <x-select id="gender" name="gender" class="w-full">
                     <option value="">Select Gender</option>
                     <option
                         value="male"
@@ -169,7 +169,20 @@
                     >
                         Other
                     </option>
-                </x-select>
+                </x-select> --}}
+
+                <x-select
+                    id="gender"
+                    name="gender"
+                    class="w-full"
+                    :options="[
+                        'male' => 'Male',
+                        'female' => 'Female',
+                        'other' => 'Other',
+                    ]"
+                    :placeholder="'Select Gender'"
+                    :selected="old('gender', $employee?->gender)"
+                ></x-select>
 
                 @error ("gender")
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
@@ -282,14 +295,23 @@
                 Status
             </label>
             <div class="flex items-center gap-3">
-                <x-toggle
+                <x-select
                     id="status"
                     name="status"
-                    value="1"
-                    :checked="old('status', $employee?->status ?? true)"
+                    class="w-full"
+                    :options="[
+                        'active' => 'Active',
+                        'on_leave' => 'On Leave',
+                        'resigned' => 'Resigned',
+                        'terminated' => 'Terminated',
+                    ]"
+                    :selected="old('status', $employee?->status)"
                 >
-                    Active Employee
-                </x-toggle>
+                </x-select>
+
+                @error ("status")
+                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                @enderror
             </div>
         </div>
     </div>
@@ -302,7 +324,7 @@
             <p class="text-sm text-gray-500">Employee contact details.</p>
         </div>
 
-        <div class="grid grid-cols-1 gap-5">
+        <div class="grid grid-cols-2 gap-5">
             <div>
                 <label
                     for="phone_number"
@@ -359,7 +381,7 @@
                 @enderror
             </div>
 
-            <div>
+            <div class="col-span-2">
                 <label
                     for="address"
                     class="mb-2 block text-sm font-medium text-gray-700"

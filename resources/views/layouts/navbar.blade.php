@@ -25,7 +25,7 @@
                 </template>
             </button>
 
-            <x-breadcrumb />
+            {{-- <x-breadcrumb /> --}}
         </div>
 
         {{-- Right --}}

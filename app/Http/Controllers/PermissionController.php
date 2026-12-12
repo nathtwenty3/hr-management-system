@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Spatie\Permission\Models\Permission;
 
 class PermissionController extends Controller implements HasMiddleware
@@ -34,6 +34,10 @@ class PermissionController extends Controller implements HasMiddleware
             ->paginate($perPage)
             ->onEachSide(1)
             ->withQueryString();
+
+        // if ($request->ajax()) {
+        //     return view('permissions.partials.table', compact('permissions'))->render();
+        // }
 
         \Session::put('permissions_url', $request->fullUrl());
 

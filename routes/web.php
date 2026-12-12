@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DepartmentController;
 use App\Http\Controllers\EmployeeController;
+use App\Http\Controllers\EmployeeDocumentController;
 use App\Http\Controllers\PermissionController;
 use App\Http\Controllers\PositionController;
 use App\Http\Controllers\ProfileController;
@@ -10,9 +11,9 @@ use App\Http\Controllers\UserController;
 use App\Support\HomeRedirector;
 use Illuminate\Support\Facades\Route;
 
-// Route::get('/test-success', function () {
-//     return redirect()->back()->with('success', 'Success! Your action was completed successfully.');
-// });
+Route::get('/test-success', function () {
+    return redirect()->back()->with('info', 'Success! Your action was completed successfully.');
+});
 
 // Profile Routes
 Route::middleware('auth')->group(function () {
@@ -46,6 +47,16 @@ Route::middleware(['auth', 'verified', 'prevent-back'])->group(function () {
     Route::resource('roles', RoleController::class);
     Route::resource('permissions', PermissionController::class);
     Route::resource('employees', EmployeeController::class);
+
+    Route::resource(
+        'employees/{employee}/documents',
+        EmployeeDocumentController::class
+    )->names('employees.documents');
+
+    Route::get(
+        'employees/{employee}/documents/{document}/download',
+        [EmployeeDocumentController::class, 'download']
+    )->name('employees.documents.download');
 
     Route::get('/settings', function () {
         return view('settings.index');

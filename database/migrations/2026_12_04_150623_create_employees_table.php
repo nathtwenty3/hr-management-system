@@ -30,7 +30,7 @@ return new class extends Migration {
                     ->constrained()
                     ->restrictOnDelete();
 
-            $table->boolean('status')->default(true);
+            $table->string('status')->default('active');
             $table->softDeletes();
             $table->timestamps();
         });

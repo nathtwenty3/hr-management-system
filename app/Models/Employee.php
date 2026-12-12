@@ -30,7 +30,7 @@ class Employee extends Model
             'date_of_birth' => 'date',
             'hire_date' => 'date',
             'profile_picture' => 'string',
-            'status' => 'boolean',
+            'status' => 'string',
         ];
     }
 
@@ -42,6 +42,11 @@ class Employee extends Model
     public function position()
     {
         return $this->belongsTo(Position::class);
+    }
+
+    public function documents()
+    {
+        return $this->hasMany(EmployeeDocument::class);
     }
 
     // Full name accessor

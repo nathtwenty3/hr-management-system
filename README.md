@@ -22,6 +22,8 @@ Copy the example environment file and generate your application key:
 
 ```bash
 cp .env.example .env
+```
+```
 php artisan key:generate
 ```
 
@@ -51,12 +53,29 @@ php artisan migrate --seed
 
 _(Tip: If you ever need to wipe the database and re-seed from scratch, run `php artisan migrate:fresh --seed`)_
 
+### 5. Build Frontend Assets & Start the Server
+Open two terminal tabs and run the following commands:
+
+**Terminal 1 (Start Laravel server):**
+```bash
+php artisan serve
+```
+
+**Terminal 2 (Compile CSS/JS with Vite):**
+```bash
+npm run dev
+```
+
+Visit **http://127.0.0.1:8000** in your browser to view the application!
+
+---
+
+
 ## Default Login Credentials (Seeded)
 
 - **Email:** `superadmin@gmail.com`
 - **Password:** `superadmin@123`
 
----
 
 - **Email:** `admin@gmail.com`
 - **Password:** `admin@123`

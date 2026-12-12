@@ -24,7 +24,7 @@ class StoreImageRequest extends FormRequest
     {
         return [
             'profile_picture' => [
-                $this->isMethod('post') ? 'required' : 'nullable',
+                'nullable',
                 'image',
                 'mimes:jpeg,png,jpg,webp',
                 'max:2048', // 2MB

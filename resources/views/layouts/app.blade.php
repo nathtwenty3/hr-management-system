@@ -35,7 +35,7 @@
         x-cloak
         class="bg-bg-alt min-h-screen"
     >
-        <x-alert />
+        <x-alert  />
 
         @include ("layouts.sidebar")
 

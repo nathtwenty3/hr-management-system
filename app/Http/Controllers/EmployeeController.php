@@ -26,33 +26,81 @@ class EmployeeController extends Controller implements HasMiddleware
 
     public function index(Request $request)
     {
-        $sortableColumns = ['employee_code', 'hire_date', 'created_at'];
-        $sort = in_array($request->query('sort'), $sortableColumns, true)
-            ? $request->query('sort')
-            : 'created_at';
-        $direction = strtolower($request->query('direction')) === 'asc' ? 'asc' : 'desc';
+        // $sortableColumns = ['employee_code', 'hire_date', 'created_at'];
 
-        $perPage = in_array($request->query('per_page'), [5, 10, 15, 25, 50])
-           ? (int) $request->query('per_page')
-           : 10;
+        // $sort = in_array($request->query('sort'), $sortableColumns, true)
+        //     ? $request->query('sort')
+        //     : 'created_at';
+
+        // $direction = strtolower($request->query('direction')) === 'asc' ? 'asc' : 'desc';
+
+        // $perPage = in_array($request->query('per_page'), [5, 10, 15, 25, 50])
+        //     ? (int) $request->query('per_page')
+        //     : 10;
+
+        // $employees = Employee::query()
+        //     ->when($request->filled('search'), function ($query) use ($request) {
+        //         $search = $request->query('search');
+
+        //         $query->where(function ($query) use ($search) {
+        //             $query->where('first_name', 'like', "%{$search}%")
+        //                 ->orWhere('employee_code', 'like', "%{$search}%")
+        //                 ->orWhere('last_name', 'like', "%{$search}%")
+        //                 ->orWhere('email', 'like', "%{$search}%")
+        //                 ->orWhere('phone_number', 'like', "%{$search}%");
+        //         });
+        //     })
+        //     // ->orderBy($sort, $direction)
+        //     ->paginate($perPage)
+        //     ->onEachSide(1)
+        //     ->withQueryString()
+
+        $perPage = in_array((int) $request->query('per_page'), [5, 10, 15, 25, 50], true)
+        ? (int) $request->query('per_page')
+        : 10;
+
+        $employees = Employee::query()
+        ->with([
+            'department:id,department_name',
+            'position:id,position_name',
+        ])
+        ->when($request->filled('search'), function ($query) use ($request) {
+            $search = $request->query('search');
+            $query->where(function ($q) use ($search) {
+                $q->where('first_name', 'like', "%{$search}%")
+                ->orWhere('last_name', 'like', "%{$search}%")
+                ->orWhere('employee_code', 'like', "%{$search}%");
+            });
+        })
+        // ✅ Filters
+        ->when($request->filled('status'), fn ($q) => $q->where('status', $request->query('status'))
+        )
+        ->when($request->filled('position_id'), fn ($q) => $q->where('position_id', $request->query('position_id'))
+        )
+        ->when($request->filled('department_id'), fn ($q) => $q->where('department_id', $request->query('department_id'))
+        )
+        ->latest('hire_date')
+        ->paginate($perPage)
+        ->onEachSide(1)
+        ->withQueryString();
+
+        session(['employees_url' => $request->fullUrl()]);
 
         return view('employees.index', [
-            'employees' => Employee::query()
-                ->when($request->filled('search'), function ($query) use ($request) {
-                    $search = $request->query('search');
-
-                    $query->where(function ($query) use ($search) {
-                        $query->where('first_name', 'like', "%{$search}%")
-                            ->orWhere('employee_code', 'like', "%{$search}%")
-                            ->orWhere('last_name', 'like', "%{$search}%")
-                            ->orWhere('email', 'like', "%{$search}%")
-                            ->orWhere('phone_number', 'like', "%{$search}%");
-                    });
-                })
-                ->orderBy($sort, $direction)
-                ->paginate($perPage)
-                ->withQueryString(),
+            'employees' => $employees,
+            'positions' => Position::orderBy('position_name')->get(['id', 'position_name']),
+            'departments' => Department::orderBy('department_name')->get(['id', 'department_name']),
+            'statuses' => [
+                'active' => 'Active',
+                'on_leave' => 'On Leave',
+                'resigned' => 'Resigned',
+                'terminated' => 'Terminated',
+            ],
         ]);
+
+        // \Session::put('employee_url', $request->fullUrl());
+
+        // return view('employees.index', compact('employees'));
     }
 
     /**
@@ -92,10 +140,8 @@ class EmployeeController extends Controller implements HasMiddleware
                 'required',
                 'exists:positions,id',
             ],
-            'status' => ['nullable', 'boolean'],
+            'status' => ['required', 'in:active,on_leave,resigned,terminated'],
         ]);
-
-        $validated['status'] = $request->boolean('status');
 
         if ($request->hasFile('profile_picture')) {
             $validated['profile_picture'] = $request
@@ -115,10 +161,11 @@ class EmployeeController extends Controller implements HasMiddleware
         // $validated['employee_code'] = 'EMP-'.str_pad($nextNumber, 4, '0', STR_PAD_LEFT);
 
         // Employee::create($validated);
+
         \DB::transaction(function () use ($validated) {
             $employee = Employee::create($validated);
 
-            $employee->employee_code = 'EMP-'.str_pad(
+            $employee->employee_code = 'EMP'.str_pad(
                 (string) $employee->id,
                 4,
                 '0',
@@ -136,6 +183,9 @@ class EmployeeController extends Controller implements HasMiddleware
      */
     public function show(Employee $employee)
     {
+        $employee->load(['department', 'position', 'documents']);
+
+        return view('employees.show', compact('employee'));
     }
 
     /**
@@ -176,10 +226,8 @@ class EmployeeController extends Controller implements HasMiddleware
                 'exists:positions,id',
             ],
 
-            'status' => ['nullable', 'boolean'],
+            'status' => ['required', 'in:active,on_leave,resigned,terminated'],
         ]);
-
-        $validated['status'] = $request->boolean('status');
 
         if ($request->hasFile('profile_picture')) {
             $newPicture = $request->file('profile_picture')
